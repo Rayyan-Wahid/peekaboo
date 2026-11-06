@@ -34,7 +34,7 @@ if report['status'] != 'complete':
 
 st.caption(f"Local experiment · {len(report['classes'])} known websites · "
            f"{sum(report['split_counts'].values())} accepted traces · {run_name}")
-overview, defense, replay, method = st.tabs(['Baseline results', 'Defense comparison', 'Replay a trace', 'How it works'])
+overview, defense, replay, fresh_tab, method = st.tabs(['Baseline results', 'Defense comparison', 'Replay a trace', 'Fresh visit', 'How it works'])
 
 with overview:
     baseline = report['baseline']['test']
@@ -107,6 +107,37 @@ with replay:
             st.write(f"**{label}: {predicted}** · actual website: {row['site_id']}")
             st.dataframe(scores.head(3), hide_index=True, width='stretch')
         st.caption('Forest scores are not calibrated confidence. The model always chooses among the 20 known sites.')
+
+with fresh_tab:
+    st.subheader('Latest fresh controlled visit')
+    st.write('This is a separately collected visit, not a replay of the historical test set.')
+    fresh_path = ROOT / 'reports/fresh-demo/latest.json'
+    if not fresh_path.exists():
+        st.info('No fresh visit has been recorded yet.')
+    else:
+        try:
+            fresh = json.loads(fresh_path.read_text())
+            st.caption(f"Recorded UTC: {fresh['recorded_utc']} · visit {fresh['visit_id']}")
+            errors = fresh.get('quality_errors', [])
+            if errors:
+                st.error('Capture quality checks failed: ' + '; '.join(errors))
+            elif 'result' not in fresh:
+                st.warning('This visit has no prediction result.')
+            else:
+                actual, predicted = fresh['site_id'], fresh['result']['prediction']
+                st.write(f'**Predicted: {predicted}** · visited website: {actual}')
+                if actual == predicted:
+                    st.success('The prediction matched this visit.')
+                else:
+                    st.warning('The prediction did not match this visit.')
+                st.dataframe(pd.DataFrame(fresh['result']['top_three']), hide_index=True, width='stretch')
+                st.caption('One visit is not an accuracy estimate. Forest scores are not calibrated confidence.')
+            if fresh.get('visual_review') == 'pending':
+                st.info('The saved record still marks screenshot review as pending.')
+        except (OSError, ValueError, KeyError, TypeError) as error:
+            st.error(f'The saved fresh-visit report could not be displayed: {error}')
+    st.write('Collect a new visit from PowerShell using a separate browser profile:')
+    st.code('.\\scripts\\fresh-demo.ps1 -Site github', language='powershell')
 
 with method:
     st.subheader('Traffic → metadata → model → comparison')

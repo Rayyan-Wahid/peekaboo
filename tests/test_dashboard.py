@@ -14,6 +14,13 @@ class DashboardSmoke(unittest.TestCase):
         app = AppTest.from_file(str(ROOT / 'src/peekaboo/dashboard.py'), default_timeout=60).run()
         self.assertFalse(list(app.exception), list(app.exception))
         self.assertEqual(app.metric[0].label, 'Test accuracy')
+        self.assertIn('Fresh visit', [tab.label for tab in app.tabs])
+        if (ROOT / 'reports/fresh-demo/latest.json').exists():
+            import json
+            fresh = json.loads((ROOT / 'reports/fresh-demo/latest.json').read_text())
+            if not fresh.get('quality_errors') and 'result' in fresh:
+                self.assertTrue(any('Predicted: ' + fresh['result']['prediction'] in item.value
+                                    for item in app.markdown))
         app.button[0].click().run()
         self.assertFalse(list(app.exception), list(app.exception))
         self.assertTrue(any('Original classifier:' in item.value for item in app.markdown))
