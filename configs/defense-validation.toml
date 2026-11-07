@@ -1,0 +1,25 @@
+# Partner defense comparison on the VALIDATION split (development data).
+# Simulation only: timestamps are edited; sizes, counts, and bytes are unchanged.
+# Run: python -m peekaboo.defense_evaluation --config configs/defense-validation.toml --run-name NAME
+
+[input]
+root = "."                                         # folder holding data/processed and models
+model = "models/experiment-v1/baseline.joblib"     # frozen 300-tree baseline (supplied separately)
+reference_results = ""                             # reference reproduction uses defense-reference.toml
+
+[evaluation]
+splits = ["validation"]           # the historical test split is excluded from design work
+allow_historical_test = false
+output_root = "reports/partner-defense"
+
+# Every bound is a maximum per-packet delay in milliseconds. Zero is the identity control.
+[strategies.jitter]               # starter: independent uniform delay + per-flow/direction FIFO
+bounds_ms = [0, 5, 20, 50, 100]
+seeds = [42, 43, 44]
+
+[strategies.slots]                # deterministic periodic release slots (one run per bound)
+bounds_ms = [0, 5, 20, 50, 100]
+
+[strategies.batch]                # stochastic per-direction burst batching with bounded hold
+bounds_ms = [0, 5, 20, 50, 100]
+seeds = [42, 43, 44]
