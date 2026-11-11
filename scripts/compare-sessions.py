@@ -13,7 +13,7 @@ def main():
     root = Path(__file__).resolve().parents[1]
     model_path = root / 'models/experiment-v1/baseline.joblib'
     bundle = joblib.load(model_path)
-    reports, sessions = [], []
+    reports, sessions, paired = [], [], {}
     for number in range(1, 5):
         batch = f'development-v{number}'
         folder = root / 'reports' / batch
@@ -31,6 +31,10 @@ def main():
             assert file_hash(manifest) == report['manifest_sha256'][str(manifest.relative_to(root / 'data/development' / batch))]
             raw.extend(json.loads(line) for line in manifest.read_text().splitlines())
         drift = json.loads((folder / 'drift.json').read_text())
+        for row in drift['visits']:
+            paired.setdefault(row['site_id'], []).append({'batch': batch,
+                'correct': row['correct'], 'features': {key: value['fresh']
+                                                      for key, value in row['features'].items()}})
         sessions.append({'batch': batch,
             **{key: report[key] for key in ('attempted', 'scored', 'correct', 'unscored', 'accuracy_on_scored')},
             'browser_versions': sorted({row.get('browser_version', 'missing') for row in raw}),
@@ -40,7 +44,7 @@ def main():
                                 for row in raw if row['status'] != 'candidate']})
         reports.append(report)
     result = {'all_batches': summarize_batches(reports), 'later_batches': summarize_batches(reports[1:]),
-              'sessions': sessions, 'cached_predictions_reproduced': True,
+              'sessions': sessions, 'paired_sites': paired, 'cached_predictions_reproduced': True,
               'conclusion': 'Accuracy varies by session; these observations do not establish a causal explanation.',
               'limits': 'Development data only. Later batches were requested after inspecting the first; report all batches.'}
     write_json(root / 'reports/development-comparison/results.json', result)

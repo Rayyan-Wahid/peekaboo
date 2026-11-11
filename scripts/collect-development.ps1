@@ -1,6 +1,8 @@
 param([Parameter(Mandatory=$true)][string]$Driver,
       [ValidatePattern('^[A-Za-z0-9][A-Za-z0-9_-]*$')][string]$BatchName = 'development-v1',
-      [int]$Seed = 1107)
+      [int]$Seed = 1107,
+      [string]$Sites = 'configs/sites.csv',
+      [ValidateRange(1, 100)][int]$Visits = 1)
 $ErrorActionPreference = 'Stop'
 . (Join-Path $PSScriptRoot 'use-d-drive.ps1')
 $collectionPython = Join-Path $repoRoot '.venv\Scripts\python.exe'
@@ -13,11 +15,11 @@ assert executable('tshark') and executable('dumpcap'), 'Install or locate Wiresh
 '@ | & $collectionPython -
 if ($LASTEXITCODE -ne 0) { throw 'Capture prerequisite check failed.' }
 New-Item -ItemType Directory -Path $folder | Out-Null
-@{role='development'; sites='configs/sites.csv'; planned_sites=@((Import-Csv (Join-Path $repoRoot 'configs/sites.csv')).site_id); visits_per_site=1; seed=$Seed;
+@{role='development'; sites=$Sites; planned_sites=@((Import-Csv (Join-Path $repoRoot $Sites)).site_id); visits_per_site=$Visits; seed=$Seed;
   window_seconds=20; reserved_final_test=$false} | ConvertTo-Json | Set-Content (Join-Path $folder 'purpose.json')
 $env:SE_OFFLINE = 'true'
 Push-Location $repoRoot
 try {
-    & $collectionPython -m peekaboo collect --sites configs/sites.csv --output $folder --visits 1 --seconds 20 --pause 10 --seed $Seed --driver $Driver
+    & $collectionPython -m peekaboo collect --sites $Sites --output $folder --visits $Visits --seconds 20 --pause 10 --seed $Seed --driver $Driver
     exit $LASTEXITCODE
 } finally { Pop-Location }

@@ -114,7 +114,11 @@ v2, and BBC as Guardian in v3. Their screenshots show the intended websites.
 The excluded v4 Ubuntu screenshot shows the page with a cookie banner, but its
 earlier DOM check recorded zero text while loading. Keep the original exclusion:
 the later screenshot is not evidence that the page met the earlier quality check.
-The remaining successful screenshots in v2-v4 have not all been visually reviewed.
+All 60 screenshots in v2-v4 have now been visually reviewed. Their intended sites
+are visible. Additional observations include missing TED images in v3, an ad-frame
+failure on CNN in v2, video loading indicators, consent overlays, and a NASA survey
+popup. These are recorded in each batch's `visual-review.json` with screenshot
+hashes. They do not retrospectively change collection acceptance or model inputs.
 
 All four batches recorded the same browser patch, driver, capture-tool version,
 collector revision, capture duration, and fresh-profile policy. Outgoing median
@@ -125,6 +129,32 @@ No single range check explains the accuracy difference. These observations
 support session variability but do not identify its cause or justify replacing
 the baseline. In particular, the browser patch cannot by itself explain the
 difference between v1 and the later batches because it is identical across them.
+
+For GitHub specifically, the failed v1 visit had 181 outgoing packets, outgoing
+median size 102 bytes, p75 size 337 bytes, and maximum outgoing burst 21 packets.
+The correct v2-v4 visits had 248-276 outgoing packets, median sizes 88-89 bytes,
+p75 sizes 113.25-117 bytes, and maximum outgoing bursts 53-58 packets. Similar
+screenshots therefore do not imply similar packet features. This is an observed
+association, not proof that one feature or network condition caused the mistake.
+
+Screenshots are quality-review evidence only. The model extracts 107 numerical
+features from packet timing, TCP payload sizes, directions, counts, and bursts;
+it never reads screenshot pixels, page text, logos, hostnames, or IP addresses.
+
+A targeted repeat uses `configs/repeatability-sites.csv` (GitHub, BBC, Wikimedia)
+with two visits per site. Its `repeatability-v1` output is development data and
+must not be pooled into the balanced 20-site headline results: these sites were
+chosen because of prior inconsistent predictions.
+
+The 11 November targeted repeat completed six candidate visits and scored 1/6:
+both GitHub visits were predicted as Stack Overflow, both Wikimedia visits as
+Wikipedia, and BBC was predicted as Guardian once and BBC once. All screenshots
+were reviewed; the correctly classified BBC capture showed prominent image
+placeholders. This is not an estimate of 20-site accuracy. It reproduces poor
+performance under an agent-launched collection but does not identify a cause.
+Earlier user-launched sessions performed better; launch context, elapsed time,
+site content, and network conditions are confounded. A same-day matched repeat
+from the user's terminal is the next useful comparison, not further blind tuning.
 
 Use `scripts/diagnose-development.py --batch development-v2` (and v3/v4) to
 generate each batch's feature diagnosis once. Then run `scripts/compare-sessions.py`
