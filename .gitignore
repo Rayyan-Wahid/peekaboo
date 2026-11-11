@@ -13,6 +13,7 @@ dist/
 !.env.example
 data/raw/*
 data/demo/
+data/development/
 data/processed/*
 models/*
 reports/*

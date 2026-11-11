@@ -10,6 +10,7 @@ import streamlit as st
 
 from peekaboo.defense import jitter_trace
 from peekaboo.features import feature_vector, load_trace
+from peekaboo.development import summarize_batches
 
 ROOT = Path(__file__).resolve().parents[2]
 st.set_page_config(page_title='Peekaboo | Traffic privacy lab', page_icon='◉', layout='wide')
@@ -138,6 +139,41 @@ with fresh_tab:
             st.error(f'The saved fresh-visit report could not be displayed: {error}')
     st.write('Collect a new visit from PowerShell using a separate browser profile:')
     st.code('.\\scripts\\fresh-demo.ps1 -Site github', language='powershell')
+    st.subheader('Development sessions')
+    development_paths = sorted((ROOT / 'reports').glob('development-v*/results.json'))
+    if development_paths:
+        try:
+            batches = [json.loads(path.read_text()) for path in development_paths]
+            totals = summarize_batches(batches)
+            st.write(f"All development batches: {totals['correct']}/{totals['scored']} correct; "
+                     f"{totals['unscored']} unscored of {totals['attempted']} attempts.")
+            st.dataframe(pd.DataFrame([{'Batch': path.parent.name, 'Attempts': item['attempted'],
+                'Scored': item['scored'], 'Correct': item['correct'], 'Unscored': item['unscored'],
+                'Accuracy': item['accuracy_on_scored']} for path, item in zip(development_paths, batches)]),
+                hide_index=True, width='stretch')
+            chosen = st.selectbox('Development batch details', range(len(batches)),
+                                  format_func=lambda i: development_paths[i].parent.name)
+            development_path, development = development_paths[chosen], batches[chosen]
+            st.write(f"Attempts: {development['attempted']} · scored: {development['scored']} · "
+                     f"unscored: {development['unscored']}")
+            accuracy = development['accuracy_on_scored']
+            if accuracy is not None:
+                st.write(f"Accuracy on scored development visits: **{accuracy:.1%}**")
+            records = [{'Website': visit['site_id'],
+                        'Prediction': visit.get('result', {}).get('prediction', 'Not scored'),
+                        'Quality issues': '; '.join(visit.get('quality_errors', []))}
+                       for visit in development['visits']]
+            st.dataframe(pd.DataFrame(records), hide_index=True, width='stretch')
+            st.caption('Development data only; not the reserved final test. Screenshot review remains separate.')
+            review_path = development_path.with_name('visual-review.json')
+            if review_path.exists():
+                with st.expander('Recorded screenshot observations'):
+                    st.dataframe(pd.DataFrame(json.loads(review_path.read_text()))[
+                        ['site_id', 'observation']], hide_index=True, width='stretch')
+        except (OSError, ValueError, KeyError, TypeError) as error:
+            st.error(f'The development report could not be displayed: {error}')
+    else:
+        st.info('No completed development-batch evaluation yet.')
 
 with method:
     st.subheader('Traffic → metadata → model → comparison')

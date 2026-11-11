@@ -15,6 +15,13 @@ class DashboardSmoke(unittest.TestCase):
         self.assertFalse(list(app.exception), list(app.exception))
         self.assertEqual(app.metric[0].label, 'Test accuracy')
         self.assertIn('Fresh visit', [tab.label for tab in app.tabs])
+        if (ROOT / 'reports/development-v1/results.json').exists():
+            self.assertTrue(any('Accuracy on scored development visits' in item.value for item in app.markdown))
+            if (ROOT / 'reports/development-v4/results.json').exists():
+                self.assertTrue(any('65/78 correct' in item.value for item in app.markdown))
+                app.selectbox[1].select_index(3).run()
+                self.assertFalse(list(app.exception), list(app.exception))
+                self.assertTrue(any('100.0%' in item.value for item in app.markdown))
         if (ROOT / 'reports/fresh-demo/latest.json').exists():
             import json
             fresh = json.loads((ROOT / 'reports/fresh-demo/latest.json').read_text())
