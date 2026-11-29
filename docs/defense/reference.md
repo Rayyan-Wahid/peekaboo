@@ -77,25 +77,26 @@ there would point to a library or version difference, not to a defense effect.
 | Jitter 100 ms, fixed model (mean of 3 seeds) | 91.47% |
 | Jitter 100 ms, adaptive model (mean of 3 seeds) | 92.86% |
 
-## Observed reproduction
+## Observed reproduction (2026-11-30)
 
-**Pending: the generated inputs have not yet been supplied to this checkout.** This
-working copy contains no `data/processed/analysis-v1`, `models/experiment-v1`, or
-`reports/experiment-v1`. Only the source code was available, so the unit and synthetic
-end-to-end tests were the only things run. After the inputs are supplied and the command
-above is run, record the following here:
+The inputs came from `peekaboo-partner-inputs-2026-11-28.zip`. `verify-partner-inputs.py`
+reported PASS: 1618 files, 803 traces, 107 features, baseline 157/168.
 
 | Item | Value |
 |---|---|
-| Command / run name | |
-| Git commit (`run.json → code.git`) | |
-| Python, numpy, scikit-learn, joblib | |
-| Model SHA-256, dataset manifest SHA-256 | |
-| Baseline validation / test accuracy | |
-| Max absolute difference vs reference (pp) | |
-| Explanation of any difference | |
+| Command / run name | command above, run name `reference-repro-v1` (71 s) |
+| Git commit (`run.json → code.git`) | `44b743b`, no uncommitted changes |
+| Python, numpy, scikit-learn, joblib | 3.13.16, 2.5.4, 1.9.1, 1.6.0 (pinned lock; private uv-managed Python 3.13 in `.venv-research`) |
+| Model SHA-256 | `0caf1addba09aa7bd183762881ad708af17ee4dbd2dfd4c065857e56b9ce5544` |
+| Dataset manifest SHA-256 | `63bc69237cc410fa208c995f022ce3b3037314c952c2021228f2f0c0fc1f95c3` |
+| Baseline validation / test accuracy | 91.98% / 93.45% (157/168), test macro F1 0.9347 |
+| Jitter 100 ms test, fixed / adaptive (3-seed mean) | 91.47% / 92.86% |
+| Max absolute difference vs reference (pp) | **0.0** over 54 comparisons (`exact_match: true`) |
+| Explanation of any difference | None to explain |
 
-Known possible sources of difference: the frozen model was trained under Python 3.13 with
-the pinned lock (use `.venv-research`); other Python, scikit-learn, or joblib versions can
-change unpickling or tree predictions. Do not silently accept a nonzero difference. Report
-it in the table.
+Every number reproduces exactly: baseline, all bounds, all seeds, both attackers, and both
+splits. The input package was built with Python 3.13.7, and this run used 3.13.16 with the
+same pinned libraries. The patch-version difference had no observable effect. Retraining
+the 0 ms "adaptive" model instead of reusing the baseline also gave identical predictions,
+as expected for a deterministic forest. See [results.md](results.md) section 2 for the
+per-bound table.
