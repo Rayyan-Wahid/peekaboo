@@ -1,0 +1,45 @@
+<style>
+.stApp {background:#edf5fa;color:#292535;}
+.block-container {max-width:1200px;padding-top:4.5rem;padding-bottom:3rem;}
+h1,h2,h3,[data-testid="stMetricValue"] {font-family:"Arial Rounded MT Bold","Trebuchet MS",sans-serif;font-weight:800;letter-spacing:-.03em;}
+[data-testid="stMetric"] {background:#fffdf8;color:#292535;border:2px solid #292535;border-radius:15px;box-shadow:4px 4px 0 #292535;padding:18px;}
+[data-testid="stHorizontalBlock"] > [data-testid="stColumn"]:nth-child(2) [data-testid="stMetric"] {background:#ffc3a6;}
+[data-testid="stHorizontalBlock"] > [data-testid="stColumn"]:nth-child(3) [data-testid="stMetric"] {background:#a9d9f4;}
+[data-testid="stHorizontalBlock"] > [data-testid="stColumn"]:nth-child(4) [data-testid="stMetric"] {background:#ffe28b;}
+[data-testid="stMetricLabel"] {color:#504a5b;}
+[role="tablist"] {gap:10px;flex-wrap:wrap;padding:6px 5px 12px;}
+[role="tab"] {background:#fffdf8;border:2px solid #292535;border-radius:10px;padding:10px 15px;height:auto;color:#292535;}
+[role="tab"][aria-selected="true"] {background:#ffe28b;box-shadow:3px 3px 0 #292535;font-weight:700;}
+[data-baseweb="tab-highlight"],[data-baseweb="tab-border"] {display:none;}
+[data-testid="stButton"] button {background:#ffe28b;color:#292535;border:2px solid #292535;border-radius:10px;box-shadow:3px 3px 0 #292535;font-weight:700;}
+[data-testid="stButton"] button:hover {background:#ffdb68;color:#292535;border-color:#292535;}
+[data-testid="stButton"] button:active {transform:translate(2px,2px);box-shadow:1px 1px 0 #292535;}
+[data-testid="stExpander"],[data-testid="stAlert"] {background:#fffdf8;border-radius:12px;}
+[data-testid="stVegaLiteChart"] {background:#fffdf8;border:2px solid #292535;border-radius:14px;padding:12px;box-shadow:4px 4px 0 #292535;}
+.pk-banner {background:#ffe28b;border:2px solid #292535;border-radius:16px;padding:14px 22px;box-shadow:4px 4px 0 #292535;display:flex;align-items:center;gap:20px;flex-wrap:wrap;}
+.pk-brand {font-family:"Arial Rounded MT Bold","Trebuchet MS",sans-serif;font-size:30px;font-weight:900;letter-spacing:-1px;}
+.pk-tagline {font-size:14px;color:#504a5b;}
+.pk-hero {display:grid;grid-template-columns:minmax(0,1fr) 190px;gap:24px;align-items:center;padding:24px 0 10px;}
+.pk-hero h1 {font-size:38px;line-height:1.12;margin:0 0 12px;padding:0;color:#292535;}
+.pk-hero p {max-width:590px;font-size:16px;color:#504a5b;margin:0;}
+.pk-scene {height:185px;position:relative;overflow:hidden;isolation:isolate;}
+.pk-ghost {position:absolute;left:43px;bottom:28px;width:104px;height:130px;border:3px solid #292535;border-radius:53px 53px 18px 18px;background:#fffdf8;animation:pk-rise 1.1s cubic-bezier(.2,.8,.25,1) both;}
+.pk-face {position:absolute;left:27px;top:37px;width:44px;height:15px;display:flex;justify-content:space-between;}
+.pk-eye {background:#292535;width:9px;height:14px;border-radius:50%;}
+.pk-cheek {position:absolute;top:54px;left:14px;width:17px;height:8px;background:#ffc3a6;border-radius:50%;box-shadow:52px 0 0 #ffc3a6;}
+.pk-mouth {position:absolute;top:59px;left:41px;width:16px;height:10px;border:2px solid #292535;border-top:0;border-radius:0 0 12px 12px;}
+.pk-binoculars {position:absolute;left:7px;top:29px;width:84px;height:47px;animation:pk-lift 3.6s 1s ease-in-out both;transform-origin:50% 80%;z-index:2;}
+.pk-bridge {position:absolute;left:27px;top:15px;width:31px;height:13px;background:#292535;border-radius:6px;}
+.pk-lens {position:absolute;top:2px;width:40px;height:40px;border:6px solid #292535;border-radius:50%;background:#a9d9f4;box-shadow:inset 0 0 0 2px #fffdf8;}
+.pk-lens:last-child {right:0;}
+.pk-lens::after {content:"";position:absolute;top:5px;left:5px;width:8px;height:5px;transform:rotate(-35deg);border-radius:4px;background:white;}
+.pk-hand {position:absolute;top:23px;left:-6px;width:17px;height:23px;background:#fffdf8;border:2px solid #292535;border-radius:12px;z-index:3;}
+.pk-hand.right {left:auto;right:-6px;}
+.pk-browser {position:absolute;bottom:8px;left:8px;width:174px;height:51px;background:#a9d9f4;border:3px solid #292535;border-radius:11px;box-shadow:4px 4px 0 #292535;z-index:4;text-align:center;padding-top:11px;font-family:"Trebuchet MS",sans-serif;font-size:14px;font-weight:800;}
+@keyframes pk-rise {from{transform:translateY(145px);}to{transform:translateY(0);}}
+@keyframes pk-lift {0%,12%{transform:translateY(53px) rotate(-12deg);}40%,55%{transform:translateY(0) rotate(0);}70%{transform:translateX(-7px) rotate(-7deg);}85%{transform:translateX(7px) rotate(7deg);}100%{transform:translateX(0) rotate(0);}}
+@media(prefers-reduced-motion:reduce){.pk-ghost,.pk-binoculars{animation:none;transform:none;}[data-testid="stButton"] button:active{transform:none;}}
+@media(max-width:640px){.block-container{padding-top:4rem;}.pk-hero{grid-template-columns:minmax(0,1fr) 115px;gap:8px;}.pk-hero h1{font-size:27px;}.pk-hero p{font-size:14px;}.pk-scene{width:190px;transform:scale(.6);transform-origin:left center;margin-right:-75px;}.pk-banner{gap:4px;}.pk-tagline{font-size:12px;}}
+</style>
+<div class="pk-banner"><span class="pk-brand">peekaboo!</span><span class="pk-tagline">A little lab for encrypted traffic privacy</span></div>
+<div class="pk-hero"><div><h1>Encrypted doesn’t<br>mean invisible.</h1><p>Explore what website traffic gives away—even when the content stays private.</p></div><div class="pk-scene" role="img" aria-label="A curious ghost rises behind a browser window, lifts binoculars, and looks around."><div class="pk-ghost" aria-hidden="true"><div class="pk-face"><span class="pk-eye"></span><span class="pk-eye"></span></div><div class="pk-cheek"></div><div class="pk-mouth"></div><div class="pk-binoculars"><div class="pk-hand"></div><div class="pk-hand right"></div><div class="pk-bridge"></div><div class="pk-lens"></div><div class="pk-lens"></div></div></div><div class="pk-browser" aria-hidden="true">Just looking!</div></div></div>

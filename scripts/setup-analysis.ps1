@@ -1,4 +1,5 @@
 param([string]$Python = '')
+$ErrorActionPreference = 'Stop'
 . (Join-Path $PSScriptRoot 'use-d-drive.ps1')
 $analysisPython = Join-Path $repoRoot '.venv-research\Scripts\python.exe'
 if (-not (Test-Path -LiteralPath $analysisPython)) {
@@ -14,7 +15,10 @@ if (-not (Test-Path -LiteralPath $analysisPython)) {
             }
         }
     }
-    & $Python -c 'import sys; assert sys.version_info[:2] == (3, 13), "Use Python 3.13 for the frozen baseline model"'
+    @'
+import sys
+assert sys.version_info[:2] == (3, 13), 'Use Python 3.13 for the frozen baseline model'
+'@ | & $Python -
     if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
     & $Python -m venv (Join-Path $repoRoot '.venv-research')
     if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }

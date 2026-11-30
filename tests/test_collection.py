@@ -5,7 +5,17 @@ import threading
 import unittest
 from unittest.mock import patch
 
-from peekaboo.collect import sites_from, Proxy, review_reasons
+from peekaboo.collect import sites_from, Proxy, review_reasons, runtime_metadata
+
+
+class RuntimeMetadata(unittest.TestCase):
+    def test_proxy_credentials_are_not_recorded(self):
+        with patch.dict('os.environ', {'HTTPS_PROXY': 'https://secret:password@example.org'}, clear=True):
+            metadata = runtime_metadata()
+        self.assertTrue(metadata['proxy_environment_present']['HTTPS_PROXY'])
+        self.assertFalse(metadata['proxy_environment_present']['HTTP_PROXY'])
+        self.assertNotIn('secret', str(metadata))
+        self.assertNotIn('password', str(metadata))
 
 
 class ManifestValidation(unittest.TestCase):

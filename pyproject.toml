@@ -19,3 +19,6 @@ peekaboo = "peekaboo.cli:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]
+
+[tool.setuptools.package-data]
+peekaboo = ["dashboard-theme.html", "defense-validation.md", "defense-reserved.csv"]

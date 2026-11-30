@@ -20,8 +20,17 @@ processed traces must already be present; source alone does not include them.
    than presenting only the later 94.9% result.
 5. Show the recorded screenshot observations. Cookie overlays, missing secondary
    resources, and changing page content are limitations of controlled page visits.
-6. The existing Defense comparison is the starter jitter simulation. The partner's
-   new strategies are not integrated yet and must not be represented as completed.
+6. Show Reliability audit: the prospective pilot tied at 19/19 for both models,
+   with one unscored Stack Overflow verification page. Show the recorded screenshot
+   observations and sampled integrity checks. Do not infer that variability is fixed.
+7. Open Defense comparison and start with the final reserved evaluation. It scored
+   59 of 60 visits across three sessions, with EFF unscored in Session 3. Show the
+   undefended 46/59 result, then explain that the preselected 20 ms jitter raised
+   recognition slightly. At 100 ms batching, recognition fell to 55.37% for the
+   original classifier and recovered to 75.71% after retraining.
+8. Use the accuracy versus delay chart to compare the strategies. Show the validation
+   and historical starter results below for context. Explain that the delay values
+   come from simulating packet waiting time.
 
 For an actual new visit, run from a second PowerShell terminal:
 
@@ -38,13 +47,28 @@ failure should be displayed as unscored, separately from classification errors.
 The targeted repeatability batch is diagnostic: its sites were selected after
 seeing errors. Do not combine it with the balanced 20-site accuracy headline.
 
-## Before the final joint evaluation
+## Saved evidence for the final evaluation
 
-- Preserve the frozen partner inputs and agree on the exact model version.
-- Integrate the partner's reviewed defense runner and documented result schema.
-- Freeze both sides' settings before inspecting a new reserved test batch.
-- Report fixed and adaptive attackers, simulated delay, and all failed visits.
-- Complete the joint conclusions from those results. Timing edits do not measure
-  actual page-load latency or live-network protection.
+The completed run is under `reports/partner-defense/reserved-defense-v1-retry/`.
+Use `INTERPRETATION.md` for the findings, `per_session.csv` for the breakdown by
+session, and `plots/` for accuracy, macro F1, and per-site recall. The dashboard
+ships a small aggregate table derived from that run.
 
-No merge into main or publication is part of this demonstration workflow.
+To reproduce the reserved evaluation from the repository root, use the saved
+captures, completed visual reviews, frozen dataset and model, and the pinned
+research environment. Use a fresh run name for each execution.
+
+```powershell
+. .\scripts\use-d-drive.ps1
+$snapshot = Join-Path $env:TEMP ('partner-defense-' + [guid]::NewGuid().ToString('N'))
+New-Item -ItemType Directory -Path $snapshot | Out-Null
+git archive --format=zip --output="$snapshot/source.zip" c2c8d2dcef093ac08ae2091850888c15c7d61da9
+if ($LASTEXITCODE -ne 0) { throw 'Fetch the frozen partner commit before reproducing the run.' }
+Expand-Archive -LiteralPath "$snapshot/source.zip" -DestinationPath $snapshot
+$env:PYTHONPATH = Join-Path $snapshot 'src'
+$env:Path = 'C:\Program Files\Wireshark;' + $env:Path
+$run = 'reserved-defense-reproduction-v1'
+& .\.venv-research\Scripts\python.exe scripts/evaluate-reserved-defense.py $run
+if ($LASTEXITCODE -ne 0) { throw 'Reserved evaluation failed. Keep the run directory for review.' }
+& .\.venv-research\Scripts\python.exe scripts/summarize-reserved-defense.py "reports/partner-defense/$run"
+```

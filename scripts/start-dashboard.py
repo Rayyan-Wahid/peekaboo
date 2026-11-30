@@ -22,7 +22,7 @@ if Path(file_util.get_streamlit_file_path('machine_id_v4')).drive.upper() != 'D:
 from streamlit.web import cli
 sys.argv = ['streamlit', 'run', str(root / 'src/peekaboo/dashboard.py'),
             '--server.address=127.0.0.1', '--server.port=8501', '--server.headless=true',
-            '--browser.gatherUsageStats=false', '--theme.base=dark',
-            '--theme.primaryColor=#56d5c2', '--theme.backgroundColor=#0b151e',
-            '--theme.secondaryBackgroundColor=#122332']
+            '--browser.gatherUsageStats=false', '--theme.base=light',
+            '--theme.primaryColor=#376eb9', '--theme.backgroundColor=#edf5fa',
+            '--theme.secondaryBackgroundColor=#fffdf8', '--theme.textColor=#292535']
 raise SystemExit(cli.main())

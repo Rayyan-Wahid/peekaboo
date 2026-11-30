@@ -156,6 +156,20 @@ Earlier user-launched sessions performed better; launch context, elapsed time,
 site content, and network conditions are confounded. A same-day matched repeat
 from the user's terminal is the next useful comparison, not further blind tuning.
 
+The matched user-terminal repeat (`repeatability-v2`) subsequently scored 6/6,
+versus 1/6 for the agent-launched repeat. Model checksum, Chrome version, driver,
+capture-tool version, site order, seed, visit duration, and pause matched. All
+12 visits returned HTTP 200. The first BBC pair contained 1,845,197 versus
+15,675,859 selected payload bytes, so the difference is present in traffic
+before prediction. This sequential pair associates launch context with accuracy,
+but does not isolate launch context from time, network behavior, or dynamic page
+resources. Do not claim the model is fixed or that agent execution causes errors.
+Both targeted batches remain separate from the balanced 20-site headline.
+
+The shared baseline remains the reference. Further causal testing should alternate
+launch contexts close in time and record execution environment/resource conditions
+before collection; repeated model tuning cannot establish why captures differ.
+
 Use `scripts/diagnose-development.py --batch development-v2` (and v3/v4) to
 generate each batch's feature diagnosis once. Then run `scripts/compare-sessions.py`
 to check provenance, reproduce predictions, and write
@@ -164,6 +178,62 @@ and pools counts rather than averaging percentages. It rejects pooling different
 model hashes or duplicate visit identities.
 
 ## Collection commands and final evaluation boundary
+
+### November 13 follow-up (Pakistan time)
+
+The subsequent user-terminal `repeatability-v6` used matching Chrome and
+ChromeDriver 157.0.8103.78 and scored 4/6, with no automated quality exclusions.
+Both GitHub visits were correct; Wikimedia was predicted once as IETF and BBC once
+as Archive. All six screenshots were reviewed. Both Wikimedia screenshots show
+intended content; the incorrect BBC screenshot has image/ad placeholders, and one
+correct GitHub screenshot has a blank hero region despite visible navigation.
+These observations are retained separately in `visual-review.json`, without
+changing the original denominator. Feature diagnosis is saved in `drift.json`.
+Matching the driver did not resolve prediction variability in this run. Six
+selected visits cannot establish the cause or estimate 20-site generalization;
+background activity during v6 has not been explicitly confirmed by the user.
+
+User-terminal `repeatability-v5` completed all six visits: 5/6 correct, no unscored
+visits. Both GitHub and both Wikimedia visits were correct; BBC was correct once
+and predicted as Guardian once. All six screenshots were reviewed and their hashes
+recorded in the batch's `visual-review.json`. Both BBC pages show intended content;
+the incorrect visit has a blank top advertisement area. Its outgoing payload packet
+count is 192 versus 672 for the correct visit, and outgoing size p75 is 149.5 versus
+583.75 bytes. These observations do not identify a causal feature or prove that
+background browsing caused the error. Diagnosis is saved in `drift.json`.
+
+Chrome is now 157.0.8103.78, while the cached driver remains 156.0.8078.80 and logs
+an untested-version warning. Earlier completed repeats used Chrome 156. Therefore
+this is not an exact replication of their browser environment. The user reported
+video streaming before the attempts; whether streaming continued throughout v5 is
+unconfirmed. Do not label this a quiet-network run.
+
+Preserve the incomplete runs too: v3 was stopped after three tab-crash failures
+with network permission errors under restricted execution; v4 used normal Windows
+permissions but was interrupted when the user requested terminal commands. Neither
+is a completed six-visit comparison. There is no completed matched agent/terminal
+pair for this date, and no evidence yet that launch context explains prior errors.
+
+The dashboard shows `repeatability-v*` reports in a separate targeted-check table,
+never in the 20-site development totals. All six repeatability-v2 screenshots were
+reviewed: intended content is visible; one BBC screenshot retains image and ad
+placeholders. Observations and screenshot hashes are stored separately in
+`reports/repeatability-v2/visual-review.json`; original quality decisions are unchanged.
+
+Future collection commands accept `-LaunchContext user-terminal` or
+`-LaunchContext agent` (default `unspecified`). This is a declared label, not
+automatic detection. The purpose file records the PowerShell version; each new
+session records Python version/executable, OS, logical CPU count, and proxy
+environment-variable presence only, never proxy credentials. These fields do not
+measure background load, VPN state, or network conditions. Historical sessions
+are not backfilled with guessed runtime metadata.
+
+To test the launch-context hypothesis, alternate matched terminal and agent runs
+with identical sites, visit count, seed, driver, and capture settings, then reverse
+the order in another pair. Keep the network and background workload stable and
+record any changes. Compare per-site features and quality observations as well as
+accuracy. Sequential historical runs alone cannot separate launch context from
+time or network variation; do not retrain the shared baseline on this evidence.
 
 The isolated development workflow is:
 

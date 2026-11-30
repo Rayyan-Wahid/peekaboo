@@ -14,6 +14,7 @@ dist/
 data/raw/*
 data/demo/
 data/development/
+data/reserved/
 data/processed/*
 models/*
 reports/*

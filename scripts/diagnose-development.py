@@ -1,6 +1,7 @@
 """Compare fresh development metadata with historical training ranges."""
 import json
 import argparse
+import re
 from pathlib import Path
 
 import numpy as np
@@ -12,8 +13,10 @@ from peekaboo.features import extract_capture, feature_vector, write_json
 def main():
     root = Path(__file__).resolve().parents[1]
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--batch', choices=[f'development-v{i}' for i in range(1, 5)], default='development-v1')
+    parser.add_argument('--batch', default='development-v1')
     batch = parser.parse_args().batch
+    if not re.fullmatch(r'(development|repeatability)-v[1-9][0-9]*', batch):
+        parser.error('Batch must be development-vN or repeatability-vN')
     if (root / 'reports' / batch / 'drift.json').exists():
         raise FileExistsError('Preserve the existing development diagnosis')
     _, metadata, _, matrix, labels, splits = load_dataset(root)

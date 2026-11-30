@@ -14,13 +14,7 @@ from peekaboo.development import summarize_batches
 
 ROOT = Path(__file__).resolve().parents[2]
 st.set_page_config(page_title='Peekaboo | Traffic privacy lab', page_icon='◉', layout='wide')
-st.markdown('''<style>
- .block-container {max-width:1200px;padding-top:2rem;}
- [data-testid="stMetric"] {background:#122332;border:1px solid #29404e;border-radius:12px;padding:16px;}
- </style>''', unsafe_allow_html=True)
-st.caption('PEEKABOO / HTTPS TRAFFIC PRIVACY LAB')
-st.title('What can encrypted traffic reveal?')
-st.write('Explore website predictions from traffic patterns, then see what simulated timing jitter changes.')
+st.html(Path(__file__).with_name('dashboard-theme.html').read_text(encoding='utf-8'))
 
 latest = ROOT / 'reports/latest.json'
 if not latest.exists():
@@ -35,14 +29,16 @@ if report['status'] != 'complete':
 
 st.caption(f"Local experiment · {len(report['classes'])} known websites · "
            f"{sum(report['split_counts'].values())} accepted traces · {run_name}")
-overview, defense, replay, fresh_tab, method = st.tabs(['Baseline results', 'Defense comparison', 'Replay a trace', 'Fresh visit', 'How it works'])
+overview, defense, replay, fresh_tab, reliability, method = st.tabs(['Baseline results', 'Defense comparison', 'Replay a trace', 'Fresh visit', 'Reliability audit', 'How it works'])
 
 with overview:
+    st.subheader('Historical baseline')
+    st.caption('A held-out date split, not an estimate of accuracy on every future visit.')
     baseline = report['baseline']['test']
     a, b, c, d = st.columns(4)
     a.metric('Test accuracy', f"{baseline['accuracy']:.1%}")
     b.metric('Macro F1', f"{baseline['macro_f1']:.3f}")
-    c.metric('Held-out test traces', baseline['samples'])
+    c.metric('Held-out test traces', baseline['samples'], help='Captures reserved from the original training and validation splits.')
     d.metric('Uniform guess expectation', f"{report['uniform_guess_expected_accuracy']:.0%}")
     st.write('The Random Forest was trained on October 28–29 and tuned on October 30. '
              'The October 31 captures were held out for final evaluation.')
@@ -52,7 +48,7 @@ with overview:
     heat = confusion.rename_axis('Actual').reset_index().melt(id_vars='Actual', var_name='Predicted', value_name='Visits')
     chart = alt.Chart(heat).mark_rect().encode(
         x=alt.X('Predicted:N', sort=classes, axis=alt.Axis(labelAngle=-45)),
-        y=alt.Y('Actual:N', sort=classes), color=alt.Color('Visits:Q', scale=alt.Scale(scheme='tealblues')),
+        y=alt.Y('Actual:N', sort=classes), color=alt.Color('Visits:Q', scale=alt.Scale(range=['#edf5fa', '#376eb9'])),
         tooltip=['Actual', 'Predicted', 'Visits']).properties(height=480)
     st.altair_chart(chart, width='stretch')
     with st.expander('Per-website results and split counts'):
@@ -62,6 +58,38 @@ with overview:
 
 with defense:
     st.subheader('Can delays make recognition harder?')
+    st.subheader('Final reserved evaluation')
+    st.caption('Three sessions · 60 attempts · 59 scored · EFF in Session 3 was unscored after the page-loading check.')
+    st.write('The undefended classifier was correct on 46 of 59 visits. At the preselected 20 ms jitter setting, '
+             'accuracy rose from 77.97% to 80.23% for the original classifier and to 78.53% for the retrained classifier. '
+             'With 100 ms batching, accuracy fell to 55.37% for the original classifier and recovered to 75.71% after retraining.')
+    final = pd.read_csv(Path(__file__).with_name('defense-reserved.csv'))
+    tradeoff = alt.Chart(final).mark_point(filled=True, size=70).encode(
+        x=alt.X('Mean packet delay (ms):Q'),
+        y=alt.Y('Accuracy:Q', scale=alt.Scale(domain=[0, 1]), axis=alt.Axis(format='%')),
+        color=alt.Color('Strategy:N'), shape=alt.Shape('Classifier:N'),
+        tooltip=['Strategy', 'Bound (ms)', 'Classifier', 'Seeds',
+                 alt.Tooltip('Accuracy:Q', format='.2%'),
+                 alt.Tooltip('Mean packet delay (ms):Q', format='.2f')])
+    reference = alt.Chart(final[final['Strategy'].eq('No defense')].head(1)).mark_rule(
+        strokeDash=[5, 4], color='#665e6e').encode(y='Accuracy:Q')
+    st.altair_chart(reference + tradeoff, width='stretch')
+    st.caption('Dashed line: undefended accuracy. Stochastic settings use the mean across three seeds on the same visits. '
+               'Delay is simulated packet waiting time.')
+    with st.expander('Compare all reserved settings'):
+        st.dataframe(final.style.format({'Accuracy': '{:.2%}', 'Macro F1': '{:.3f}',
+                                         'Mean packet delay (ms)': '{:.2f}', 'P95 delay (ms)': '{:.2f}'}),
+                     hide_index=True, width='stretch')
+    st.subheader('Partner defense validation')
+    st.write('On 187 validation visits, batching with a 100 ms delay bound lowered original-model '
+             'accuracy from 91.98% to 70.23%. Retraining on defended traffic brought accuracy to 91.44%. '
+             'Mean simulated packet delay was 38.47 ms.')
+    with st.expander('Compare all validation settings'):
+        st.caption('Accuracy and delay are averaged across seeds 42, 43 and 44 for jitter and batching. '
+                   'Release slots use one deterministic schedule. Delay measures simulated packet waiting time.')
+        st.markdown(Path(__file__).with_name('defense-validation.md').read_text(encoding='utf-8'))
+    st.caption('[Partner validation report](https://github.com/Rayyan-Wahid/peekaboo/blob/c2c8d2d/docs/defense/results.md)')
+    st.subheader('Starter jitter on the historical test split')
     st.write('Lower classification accuracy means more privacy in this experiment. '
              'The adaptive classifier is retrained on the same kind of jitter it later sees.')
     records = []
@@ -174,6 +202,88 @@ with fresh_tab:
             st.error(f'The development report could not be displayed: {error}')
     else:
         st.info('No completed development-batch evaluation yet.')
+
+    repeat_paths = sorted((ROOT / 'reports').glob('repeatability-v*/results.json'))
+    if repeat_paths:
+        st.subheader('Targeted repeatability checks')
+        st.caption('Selected websites only; excluded from the 20-site development totals. '
+                   'Differences between runs do not establish their cause.')
+        try:
+            repeats = [json.loads(path.read_text()) for path in repeat_paths]
+            summarize_batches(repeats)  # Check model identity and duplicate visits, without pooling results.
+            st.dataframe(pd.DataFrame([{
+                'Batch': path.parent.name,
+                'Sites': ', '.join(item['purpose']['planned_sites']),
+                'Launch context': item['purpose'].get('launch_context', 'Not recorded'),
+                'Correct / scored': f"{item['correct']}/{item['scored']}",
+                'Unscored': item['unscored'], 'Accuracy': item['accuracy_on_scored']
+            } for path, item in zip(repeat_paths, repeats)]), hide_index=True, width='stretch')
+        except (OSError, ValueError, KeyError, TypeError) as error:
+            st.error(f'The repeatability reports could not be displayed: {error}')
+
+with reliability:
+    st.subheader('Prospective baseline comparison')
+    pilot_folder = ROOT / 'reports/prospective-v1'
+    pilot_path = pilot_folder / 'comparison.json'
+    if not pilot_path.exists():
+        st.info('No prospective comparison report is available locally.')
+    else:
+        try:
+            pilot = json.loads(pilot_path.read_text())
+            scored = pilot['paired_scored']
+            st.write(f"Original baseline: **{pilot['baseline_correct']}/{scored}** · "
+                     f"Session candidate: **{pilot['candidate_correct']}/{scored}**")
+            st.write(f"Attempts: {pilot['attempted']} · excluded from paired scoring: "
+                     f"{pilot['excluded_from_paired']} · fixes: {pilot['fixed_errors']} · "
+                     f"new errors: {pilot['new_errors']}")
+            original = json.loads((pilot_folder / 'baseline.json').read_text())
+            candidate = json.loads((pilot_folder / 'candidate.json').read_text())
+            candidate_visits = {row['visit_id']: row for row in candidate['visits']}
+            st.dataframe(pd.DataFrame([{
+                'Website': row['site_id'],
+                'Original prediction': row.get('result', {}).get('prediction', 'Not scored'),
+                'Candidate prediction': candidate_visits[row['visit_id']].get('result', {}).get('prediction', 'Not scored'),
+                'Original quality issues': '; '.join(row.get('quality_errors', [])),
+                'Candidate quality issues': '; '.join(candidate_visits[row['visit_id']].get('quality_errors', []))
+            } for row in original['visits']]), hide_index=True, width='stretch')
+            if pilot['fixed_errors'] == pilot['new_errors'] == 0:
+                st.info('No observed candidate advantage in this pilot. The original baseline remains the shared model.')
+            st.caption('One prospective session, not the final joint defense evaluation. '
+                       'Earlier session variability remains unresolved; no automatic model promotion.')
+            review_path = pilot_folder / 'visual-review.json'
+            if review_path.exists():
+                observations = json.loads(review_path.read_text())
+                with st.expander(f'Recorded pilot screenshot observations ({len(observations)})'):
+                    st.dataframe(pd.DataFrame(observations)[['site_id', 'observation']],
+                                 hide_index=True, width='stretch')
+            else:
+                st.warning('Pilot screenshot review is pending.')
+        except (OSError, ValueError, KeyError, TypeError) as error:
+            st.error(f'The prospective comparison could not be displayed: {error}')
+    st.subheader('Model and data integrity checks')
+    audit_path = ROOT / 'reports/model-data-audit/results.json'
+    if not audit_path.exists():
+        st.info('No model/data audit report is available locally.')
+    else:
+        try:
+            audit = json.loads(audit_path.read_text())
+            st.dataframe(pd.DataFrame([
+                {'Check': 'Accepted visits audited', 'Recorded result': str(audit['accepted_visits'])},
+                {'Check': 'Label provenance issues', 'Recorded result': str(len(audit['label_provenance_issues']))},
+                {'Check': 'Sessions crossing splits', 'Recorded result': str(len(audit['session_split_overlap']))},
+                {'Check': 'Identical feature groups crossing splits', 'Recorded result': str(audit['cross_split_identical_feature_groups'])},
+                {'Check': 'Unique accepted capture hashes', 'Recorded result': str(audit['accepted_capture_hashes_unique'])},
+                {'Check': 'Independent packet sample matches', 'Recorded result':
+                 f"{sum(row['matches'] for row in audit['packet_checks'])}/{len(audit['packet_checks'])}"}
+            ]), hide_index=True, width='stretch')
+            st.write(f"Real-label validation accuracy: **{audit['baseline_validation_accuracy']:.1%}**")
+            st.dataframe(pd.DataFrame(audit['shuffled_labels']).rename(columns={
+                'seed': 'Randomized-label seed', 'validation_accuracy': 'Validation accuracy'}),
+                hide_index=True, width='stretch')
+            for limitation in audit['limitations']:
+                st.caption(limitation)
+        except (OSError, ValueError, KeyError, TypeError) as error:
+            st.error(f'The integrity audit could not be displayed: {error}')
 
 with method:
     st.subheader('Traffic → metadata → model → comparison')

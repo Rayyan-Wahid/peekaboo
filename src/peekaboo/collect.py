@@ -5,6 +5,9 @@ TLS is forwarded unchanged. This is a lab proxy dataset, not a Wi-Fi wire trace.
 import csv
 import hashlib
 import json
+import os
+import platform
+import sys
 import random
 import queue
 import select
@@ -18,6 +21,14 @@ import uuid
 from datetime import datetime, timezone
 from pathlib import Path
 from urllib.parse import urlsplit
+
+
+def runtime_metadata():
+    """Record reproducibility hints without saving proxy URLs or credentials."""
+    return dict(python_version=platform.python_version(), python_executable=sys.executable,
+                platform=platform.platform(), logical_cpu_count=os.cpu_count(),
+                proxy_environment_present={name: bool(os.environ.get(name)) for name in
+                                           ('HTTP_PROXY', 'HTTPS_PROXY', 'ALL_PROXY', 'NO_PROXY')})
 
 
 def executable(name):
@@ -136,7 +147,7 @@ def collect(args):
     order = [(site, repeat) for repeat in range(args.visits) for site in sites]
     random.Random(args.seed).shuffle(order)
     config = dict(vars(args), session_id=session, scope='loopback CONNECT proxy, TCP only',
-                  collector_revision='proxy-diagnostics-v1',
+                  collector_revision='proxy-diagnostics-v1', runtime=runtime_metadata(),
                   cache_policy='fresh browser profile per visit', sites=sites,
                   dumpcap_version=subprocess.check_output([dumpcap, '--version'], text=True).splitlines()[0])
     (folder / 'session.json').write_text(json.dumps(config, indent=2), encoding='utf-8')
