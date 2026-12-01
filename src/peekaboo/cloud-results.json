@@ -1,0 +1,954 @@
+{
+  "classes": [
+    "apache",
+    "archive",
+    "bbc",
+    "cnn",
+    "debian",
+    "eff",
+    "github",
+    "guardian",
+    "ietf",
+    "mozilla",
+    "nasa",
+    "openstreetmap",
+    "python",
+    "rust",
+    "stackoverflow",
+    "ted",
+    "ubuntu",
+    "w3c",
+    "wikimedia",
+    "wikipedia"
+  ],
+  "split_counts": {
+    "train": 448,
+    "validation": 187,
+    "test": 168
+  },
+  "class_counts": {
+    "train": {
+      "apache": 12,
+      "archive": 22,
+      "bbc": 20,
+      "cnn": 28,
+      "debian": 26,
+      "eff": 25,
+      "github": 18,
+      "guardian": 25,
+      "ietf": 23,
+      "mozilla": 24,
+      "nasa": 26,
+      "openstreetmap": 24,
+      "python": 22,
+      "rust": 20,
+      "stackoverflow": 24,
+      "ted": 23,
+      "ubuntu": 20,
+      "w3c": 20,
+      "wikimedia": 23,
+      "wikipedia": 23
+    },
+    "validation": {
+      "apache": 10,
+      "archive": 9,
+      "bbc": 10,
+      "cnn": 9,
+      "debian": 10,
+      "eff": 10,
+      "github": 6,
+      "guardian": 10,
+      "ietf": 10,
+      "mozilla": 9,
+      "nasa": 10,
+      "openstreetmap": 8,
+      "python": 10,
+      "rust": 10,
+      "stackoverflow": 10,
+      "ted": 7,
+      "ubuntu": 9,
+      "w3c": 10,
+      "wikimedia": 10,
+      "wikipedia": 10
+    },
+    "test": {
+      "w3c": 10,
+      "guardian": 5,
+      "bbc": 10,
+      "apache": 18,
+      "eff": 5,
+      "openstreetmap": 8,
+      "ietf": 7,
+      "debian": 4,
+      "cnn": 5,
+      "wikimedia": 7,
+      "mozilla": 7,
+      "ted": 10,
+      "wikipedia": 7,
+      "python": 8,
+      "ubuntu": 11,
+      "github": 16,
+      "rust": 10,
+      "nasa": 5,
+      "archive": 9,
+      "stackoverflow": 6
+    }
+  },
+  "uniform_guess_expected_accuracy": 0.05,
+  "limitations": [
+    "Closed-world 20-site, fixed-window, fresh-profile loopback TCP experiment.",
+    "Only four collection dates; test classes have small and unequal counts.",
+    "Jitter is a timestamp simulation, not a measured live-network defense.",
+    "No browser feedback, retransmission changes, or actual page-load delay are simulated.",
+    "Byte overhead is zero by construction; raw bytes and packet counts are retained.",
+    "Per-flow/direction order is preserved; cross-direction causal dependencies are not modeled.",
+    "Test results do not select hyperparameters or jitter bounds.",
+    "Seed variation is simulation variability, not a confidence interval for new websites/days."
+  ],
+  "baseline": {
+    "test": {
+      "accuracy": 0.9345238095238095,
+      "macro_f1": 0.9346635360683349,
+      "samples": 168,
+      "confusion_matrix": [
+        [
+          15,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          2,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          9,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          9,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          5,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          4,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          4,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          16,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          5,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          7,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          7,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          5,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          8,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          8,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          8,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          6,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          8,
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          1,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          9,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          10,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          7,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          7
+        ]
+      ],
+      "per_class": {
+        "apache": {
+          "precision": 1.0,
+          "recall": 0.8333333333333334,
+          "f1-score": 0.9090909090909091,
+          "support": 18.0
+        },
+        "archive": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 9.0
+        },
+        "bbc": {
+          "precision": 1.0,
+          "recall": 0.9,
+          "f1-score": 0.9473684210526315,
+          "support": 10.0
+        },
+        "cnn": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 5.0
+        },
+        "debian": {
+          "precision": 0.8,
+          "recall": 1.0,
+          "f1-score": 0.8888888888888888,
+          "support": 4.0
+        },
+        "eff": {
+          "precision": 0.8,
+          "recall": 0.8,
+          "f1-score": 0.8,
+          "support": 5.0
+        },
+        "github": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 16.0
+        },
+        "guardian": {
+          "precision": 0.7142857142857143,
+          "recall": 1.0,
+          "f1-score": 0.8333333333333334,
+          "support": 5.0
+        },
+        "ietf": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 7.0
+        },
+        "mozilla": {
+          "precision": 0.7777777777777778,
+          "recall": 1.0,
+          "f1-score": 0.875,
+          "support": 7.0
+        },
+        "nasa": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 5.0
+        },
+        "openstreetmap": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 8.0
+        },
+        "python": {
+          "precision": 0.8888888888888888,
+          "recall": 1.0,
+          "f1-score": 0.9411764705882353,
+          "support": 8.0
+        },
+        "rust": {
+          "precision": 0.8,
+          "recall": 0.8,
+          "f1-score": 0.8,
+          "support": 10.0
+        },
+        "stackoverflow": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 6.0
+        },
+        "ted": {
+          "precision": 1.0,
+          "recall": 0.8,
+          "f1-score": 0.8888888888888888,
+          "support": 10.0
+        },
+        "ubuntu": {
+          "precision": 0.9,
+          "recall": 0.8181818181818182,
+          "f1-score": 0.8571428571428571,
+          "support": 11.0
+        },
+        "w3c": {
+          "precision": 0.9090909090909091,
+          "recall": 1.0,
+          "f1-score": 0.9523809523809523,
+          "support": 10.0
+        },
+        "wikimedia": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 7.0
+        },
+        "wikipedia": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 7.0
+        },
+        "accuracy": 0.9345238095238095,
+        "macro avg": {
+          "precision": 0.9295021645021645,
+          "recall": 0.9475757575757576,
+          "f1-score": 0.9346635360683349,
+          "support": 168.0
+        },
+        "weighted avg": {
+          "precision": 0.9423684120112691,
+          "recall": 0.9345238095238095,
+          "f1-score": 0.9348525262045274,
+          "support": 168.0
+        }
+      }
+    }
+  },
+  "defense": [
+    {
+      "max_delay_ms": 0,
+      "seed": 42,
+      "test_simulated_costs": {
+        "mean_packet_delay_ms": 0.0,
+        "trace_finish_extension_ms": 0.0
+      },
+      "fixed": {
+        "test": {
+          "accuracy": 0.9345238095238095,
+          "macro_f1": 0.9346635360683349
+        }
+      },
+      "adaptive": {
+        "test": {
+          "accuracy": 0.9345238095238095,
+          "macro_f1": 0.9346635360683349
+        }
+      }
+    },
+    {
+      "max_delay_ms": 5,
+      "seed": 42,
+      "test_simulated_costs": {
+        "mean_packet_delay_ms": 2.75603522451123,
+        "trace_finish_extension_ms": 2.895101462392347
+      },
+      "fixed": {
+        "test": {
+          "accuracy": 0.9285714285714286,
+          "macro_f1": 0.9251624325966432
+        }
+      },
+      "adaptive": {
+        "test": {
+          "accuracy": 0.9226190476190477,
+          "macro_f1": 0.9157274480765192
+        }
+      }
+    },
+    {
+      "max_delay_ms": 5,
+      "seed": 43,
+      "test_simulated_costs": {
+        "mean_packet_delay_ms": 2.758312873114742,
+        "trace_finish_extension_ms": 2.8964704582825362
+      },
+      "fixed": {
+        "test": {
+          "accuracy": 0.9345238095238095,
+          "macro_f1": 0.9334580881794503
+        }
+      },
+      "adaptive": {
+        "test": {
+          "accuracy": 0.9345238095238095,
+          "macro_f1": 0.933695301086942
+        }
+      }
+    },
+    {
+      "max_delay_ms": 5,
+      "seed": 44,
+      "test_simulated_costs": {
+        "mean_packet_delay_ms": 2.7553090571242342,
+        "trace_finish_extension_ms": 2.723680167819146
+      },
+      "fixed": {
+        "test": {
+          "accuracy": 0.9345238095238095,
+          "macro_f1": 0.9346635360683349
+        }
+      },
+      "adaptive": {
+        "test": {
+          "accuracy": 0.9226190476190477,
+          "macro_f1": 0.9186859025907014
+        }
+      }
+    },
+    {
+      "max_delay_ms": 20,
+      "seed": 42,
+      "test_simulated_costs": {
+        "mean_packet_delay_ms": 12.191138864355732,
+        "trace_finish_extension_ms": 12.91496929520112
+      },
+      "fixed": {
+        "test": {
+          "accuracy": 0.9226190476190477,
+          "macro_f1": 0.9164262762521277
+        }
+      },
+      "adaptive": {
+        "test": {
+          "accuracy": 0.9226190476190477,
+          "macro_f1": 0.9115970630676513
+        }
+      }
+    },
+    {
+      "max_delay_ms": 20,
+      "seed": 43,
+      "test_simulated_costs": {
+        "mean_packet_delay_ms": 12.19815668209266,
+        "trace_finish_extension_ms": 12.724658403002065
+      },
+      "fixed": {
+        "test": {
+          "accuracy": 0.9047619047619048,
+          "macro_f1": 0.8948341265717428
+        }
+      },
+      "adaptive": {
+        "test": {
+          "accuracy": 0.8928571428571429,
+          "macro_f1": 0.8816791444931112
+        }
+      }
+    },
+    {
+      "max_delay_ms": 20,
+      "seed": 44,
+      "test_simulated_costs": {
+        "mean_packet_delay_ms": 12.180532338900711,
+        "trace_finish_extension_ms": 12.090179187193266
+      },
+      "fixed": {
+        "test": {
+          "accuracy": 0.9226190476190477,
+          "macro_f1": 0.9164504174875694
+        }
+      },
+      "adaptive": {
+        "test": {
+          "accuracy": 0.9047619047619048,
+          "macro_f1": 0.8981784587323636
+        }
+      }
+    },
+    {
+      "max_delay_ms": 50,
+      "seed": 42,
+      "test_simulated_costs": {
+        "mean_packet_delay_ms": 33.116998928816614,
+        "trace_finish_extension_ms": 34.4305733496538
+      },
+      "fixed": {
+        "test": {
+          "accuracy": 0.9226190476190477,
+          "macro_f1": 0.9198873576543856
+        }
+      },
+      "adaptive": {
+        "test": {
+          "accuracy": 0.9285714285714286,
+          "macro_f1": 0.9187206932214671
+        }
+      }
+    },
+    {
+      "max_delay_ms": 50,
+      "seed": 43,
+      "test_simulated_costs": {
+        "mean_packet_delay_ms": 33.135958295269724,
+        "trace_finish_extension_ms": 34.12605431453186
+      },
+      "fixed": {
+        "test": {
+          "accuracy": 0.9107142857142857,
+          "macro_f1": 0.9094660224536385
+        }
+      },
+      "adaptive": {
+        "test": {
+          "accuracy": 0.9226190476190477,
+          "macro_f1": 0.9157722905749222
+        }
+      }
+    },
+    {
+      "max_delay_ms": 50,
+      "seed": 44,
+      "test_simulated_costs": {
+        "mean_packet_delay_ms": 33.09548168523264,
+        "trace_finish_extension_ms": 32.85479843847856
+      },
+      "fixed": {
+        "test": {
+          "accuracy": 0.9107142857142857,
+          "macro_f1": 0.9061670888451074
+        }
+      },
+      "adaptive": {
+        "test": {
+          "accuracy": 0.8928571428571429,
+          "macro_f1": 0.8921772121926921
+        }
+      }
+    },
+    {
+      "max_delay_ms": 100,
+      "seed": 42,
+      "test_simulated_costs": {
+        "mean_packet_delay_ms": 70.38076995417266,
+        "trace_finish_extension_ms": 72.45249620767535
+      },
+      "fixed": {
+        "test": {
+          "accuracy": 0.9166666666666666,
+          "macro_f1": 0.915021578009194
+        }
+      },
+      "adaptive": {
+        "test": {
+          "accuracy": 0.9285714285714286,
+          "macro_f1": 0.9227537740037741
+        }
+      }
+    },
+    {
+      "max_delay_ms": 100,
+      "seed": 43,
+      "test_simulated_costs": {
+        "mean_packet_delay_ms": 70.46982535728623,
+        "trace_finish_extension_ms": 71.83309480980958
+      },
+      "fixed": {
+        "test": {
+          "accuracy": 0.9226190476190477,
+          "macro_f1": 0.9205362838915472
+        }
+      },
+      "adaptive": {
+        "test": {
+          "accuracy": 0.9345238095238095,
+          "macro_f1": 0.9268348391374708
+        }
+      }
+    },
+    {
+      "max_delay_ms": 100,
+      "seed": 44,
+      "test_simulated_costs": {
+        "mean_packet_delay_ms": 70.36891128659153,
+        "trace_finish_extension_ms": 69.95256645969134
+      },
+      "fixed": {
+        "test": {
+          "accuracy": 0.9047619047619048,
+          "macro_f1": 0.8999033289551865
+        }
+      },
+      "adaptive": {
+        "test": {
+          "accuracy": 0.9226190476190477,
+          "macro_f1": 0.9189521151363257
+        }
+      }
+    }
+  ]
+}
