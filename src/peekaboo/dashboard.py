@@ -4,14 +4,9 @@ import os
 from pathlib import Path
 
 import altair as alt
-import joblib
-import numpy as np
 import pandas as pd
 import streamlit as st
 
-from peekaboo.defense import jitter_trace
-from peekaboo.features import feature_vector, load_trace
-from peekaboo.development import summarize_batches
 
 ROOT = Path(__file__).resolve().parents[2]
 st.set_page_config(page_title='Peekaboo | Traffic privacy lab', page_icon='◉', layout='wide')
@@ -123,6 +118,12 @@ with defense:
             'These delay values are not measured page-load times. Nonzero bounds use three simulation seeds.')
 
 if not hosted:
+    import joblib
+    import numpy as np
+    from peekaboo.defense import jitter_trace
+    from peekaboo.features import feature_vector, load_trace
+    from peekaboo.development import summarize_batches
+
     with replay:
         st.subheader('Replay a held-out capture')
         st.write('This uses an existing October 31 capture. It does not open a website or make a fresh network measurement.')
