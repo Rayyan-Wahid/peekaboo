@@ -1,0 +1,244 @@
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
+#pk-signal-study {--ink:#292535;--paper:#fffdf8;--sky:#edf5fa;--blue:#a9d9f4;--peach:#ffc3a6;--sun:#ffe28b;--muted:#534b60;font:15px/1.5 "Trebuchet MS",system-ui,sans-serif;color:var(--ink);background:var(--sky);border:2px solid var(--ink);border-radius:16px;overflow:hidden}
+#pk-signal-study * {box-sizing:border-box}
+#pk-signal-study [hidden] {display:none!important}
+#pk-signal-study header {display:flex;align-items:center;justify-content:space-between;gap:12px;padding:15px 24px;background:var(--sun);border-bottom:2px solid var(--ink)}
+#pk-signal-study .brand {font-size:27px;font-weight:900;letter-spacing:-1px}
+#pk-signal-study small,#pk-signal-study .muted {color:var(--muted);font-size:13px}
+#pk-signal-study .layout {display:grid;grid-template-columns:194px minmax(0,1fr);min-height:550px}
+#pk-signal-study nav {display:flex;flex-direction:column;gap:5px;padding:23px 13px;background:var(--paper);border-right:1px solid #c8c0c9}
+#pk-signal-study button,#pk-signal-study select {font:inherit;color:inherit}
+#pk-signal-study nav button {display:flex;align-items:center;gap:8px;background:transparent;text-align:left;border:1px solid transparent;border-radius:8px;padding:9px 10px;min-height:44px;font-size:14px}
+#pk-signal-study nav button svg {width:17px;height:17px;flex-shrink:0}
+#pk-signal-study nav button:hover {background:#f2edf3}
+#pk-signal-study nav button[aria-current="page"] {background:var(--sun);font-weight:800}
+#pk-signal-study .nav-group {padding:6px 10px 0;color:var(--muted);font-size:12px}
+#pk-signal-study .nav-group:not(:first-child) {margin-top:12px}
+#pk-signal-study main {padding:26px;min-width:0}
+#pk-signal-study h2 {font-size:clamp(25px,4vw,37px);letter-spacing:-.8px;line-height:1.12;margin:0 0 9px}
+#pk-signal-study h3 {font-size:17px;margin:0 0 8px}
+#pk-signal-study p {margin:0 0 12px}
+#pk-signal-study .cards {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px;margin:20px 0}
+#pk-signal-study .stat,#pk-signal-study .panel {border:1px solid #bdb3c1;background:var(--paper);border-radius:12px;padding:16px}
+#pk-signal-study .stat:nth-child(2) {background:var(--peach)}
+#pk-signal-study .stat:nth-child(3) {background:var(--blue)}
+#pk-signal-study .stat strong {display:block;font-size:clamp(21px,3.4vw,31px);line-height:1.2;margin:4px 0}
+#pk-signal-study .panel {margin-top:18px}
+#pk-signal-study table {width:100%;border-collapse:collapse;text-align:left;font-size:14px}
+#pk-signal-study th,#pk-signal-study td {padding:10px 7px;border-bottom:1px solid #dfd8df}
+#pk-signal-study th {font-size:12px;color:var(--muted);font-weight:600}
+#pk-signal-study .number {font-variant-numeric:tabular-nums;text-align:right}
+#pk-signal-study .bar {display:grid;grid-template-columns:minmax(80px,115px) 1fr 61px;align-items:center;gap:9px;margin:13px 0;font-size:13px}
+#pk-signal-study .track {background:#ebe6ea;height:14px;border-radius:4px;overflow:hidden}
+#pk-signal-study .fill {display:block;height:100%;background:#42759d}
+#pk-signal-study .fill.blue {background:#42759d}
+#pk-signal-study .fill.peach {background:#a74e32}
+#pk-signal-study select {display:block;max-width:100%;min-height:44px;margin:8px 0 15px;border:1px solid var(--ink);border-radius:7px;background:var(--paper);padding:7px 10px}
+#pk-signal-study :focus-visible {outline:3px solid #376eb9;outline-offset:2px}
+#pk-signal-study .table-wrap {overflow-x:auto}
+#pk-signal-study .pipeline {display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:14px 0}
+#pk-signal-study .pipeline span {background:var(--blue);border:1px solid var(--ink);border-radius:6px;padding:7px 9px}
+#pk-signal-study .result-note {border-left:4px solid #42759d;background:#edf5fa;padding:10px 12px;margin:15px 0 0;border-radius:0 6px 6px 0}
+#pk-signal-study .next {border:1px solid var(--ink);background:var(--sun);border-radius:8px;font-weight:700;padding:8px 13px;min-height:44px;margin-top:18px}
+#pk-signal-study .next:hover {background:#ffda71}
+#pk-signal-study .ghost-mark {display:inline-grid;place-items:center;width:25px;height:27px;border:2px solid var(--ink);border-radius:60% 60% 27% 27%;background:var(--paper);font-size:13px;letter-spacing:1px;vertical-align:3px;margin-right:5px}
+#pk-signal-study {--ink:#24162f;--sky:#faf7fd;--paper:#fff;--sun:#ffbe51;--muted:#5e4d6e;font-family:"Plus Jakarta Sans",system-ui,sans-serif;border:1px solid #e5dcef;border-radius:12px}
+#pk-signal-study header {background:#fff;border-bottom:1px solid #e5dcef;padding:12px 20px}
+#pk-signal-study .brand,#pk-signal-study h2,#pk-signal-study h3 {font-family:"Space Grotesk",system-ui,sans-serif}
+#pk-signal-study .brand {font-size:22px}
+#pk-signal-study .layout {grid-template-columns:182px minmax(0,1fr)}
+#pk-signal-study nav {background:#2e193c;color:#fff;border:0;padding:14px 11px}
+#pk-signal-study nav button {color:#f3eaf9;font-size:13px}
+#pk-signal-study nav button:hover {background:#50365f}
+#pk-signal-study nav button[aria-current="page"] {background:var(--sun);color:var(--ink)}
+#pk-signal-study .nav-group {color:#dfcde9}
+#pk-signal-study .mascot {display:flex;align-items:center;justify-content:center;padding:2px 5px 12px}
+#pk-signal-study .mascot img {width:84px;height:84px;display:block}
+#pk-signal-study h2 {font-size:clamp(24px,4vw,34px)}
+#pk-signal-study .panel {border-color:#e4d9ed}
+#pk-signal-study .overview-grid {display:grid;grid-template-columns:minmax(0,2fr) minmax(155px,1fr);gap:14px}
+#pk-signal-study .overview-grid .panel {min-width:0}
+#pk-signal-study .scope {margin:0}
+#pk-signal-study .scope div {padding:10px 0;border-bottom:1px solid #e5dcef}
+#pk-signal-study .scope div:last-child {border-bottom:0}
+#pk-signal-study .scope dt {font-size:12px;color:var(--muted)}
+#pk-signal-study .scope dd {margin:1px 0;font-family:"Space Grotesk",sans-serif;font-size:22px;font-weight:700}
+#pk-signal-study .overview-grid .bar {grid-template-columns:minmax(76px,98px) 1fr 58px;margin:15px 0}
+#pk-signal-study .bar small {display:block;font-size:11px}
+#pk-signal-study .track {background:#eee9f4}
+#pk-signal-study .fill,#pk-signal-study .fill.blue {background:#284cc6}
+#pk-signal-study .fill.peach {background:#a94420}
+#pk-signal-study .reference-fill {opacity:.58}
+#pk-signal-study .chart-scale {display:flex;justify-content:space-between;color:var(--muted);font-size:11px;margin-left:108px;margin-right:68px}
+#pk-signal-study .result-note {background:#f4edf9;border-left-color:#7549a0}
+#pk-signal-study .overview-links {display:grid;grid-template-columns:1fr 1fr;gap:14px}
+#pk-signal-study .overview-links button {margin-top:5px;background:transparent;border-color:#d8cae3}
+#pk-signal-study .overview-links button:hover {background:#f4edf9}
+@media(max-width:830px) {#pk-signal-study .overview-grid {grid-template-columns:1fr} #pk-signal-study .scope {display:grid;grid-template-columns:repeat(3,1fr);gap:10px} #pk-signal-study .scope div {border:0;padding:2px 0}}
+@media(max-width:640px) {
+  #pk-signal-study .layout {grid-template-columns:1fr;min-height:0}
+  #pk-signal-study .mascot {display:none}
+  #pk-signal-study nav {flex-direction:row;flex-wrap:wrap;border-right:0;border-bottom:1px solid #c8c0c9;padding:9px}
+  #pk-signal-study .nav-group {display:none}
+  #pk-signal-study nav button {flex:1 1 125px}
+  #pk-signal-study main {padding:18px 13px 24px}
+  #pk-signal-study header {padding:12px 13px}
+  #pk-signal-study .cards {gap:7px}
+  #pk-signal-study .stat {padding:8px;font-size:12px}
+  #pk-signal-study .overview-links {grid-template-columns:1fr}
+  #pk-signal-study .chart-scale {margin-left:86px;margin-right:66px}
+}
+</style>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&family=DM+Sans:wght@400;500;600;700&display=swap');
+#pk-signal-study {--ink:#151b30;--paper:#fff;--sky:#eef2ff;--sun:#2447e5;--muted:#46536b;--coral:#b33d2d;background:#fff;color:var(--ink);font:15px/1.6 "DM Sans",system-ui,sans-serif;border:1px solid #d7dff1;border-radius:12px}
+#pk-signal-study header {padding:12px clamp(14px,4vw,38px);border-color:#d7dff1}
+#pk-signal-study .brand {font:800 24px/1.2 Archivo,system-ui,sans-serif;letter-spacing:-1px}
+#pk-signal-study .brand span {color:var(--sun)}
+#pk-signal-study .layout {display:block;min-height:590px}
+#pk-signal-study nav {flex-direction:row;flex-wrap:wrap;gap:4px;padding:9px clamp(10px,3vw,32px);background:#fff;border-bottom:1px solid #d7dff1}
+#pk-signal-study nav button {flex:0 1 auto;color:var(--muted);font-size:13px;padding:6px 10px;border-radius:6px}
+#pk-signal-study nav button svg,#pk-signal-study .nav-group,#pk-signal-study .mascot {display:none}
+#pk-signal-study nav button:hover {background:var(--sky);color:var(--ink)}
+#pk-signal-study nav button[aria-current="page"] {background:var(--sky);color:#1936bc}
+#pk-signal-study main {padding:clamp(14px,4vw,38px)}
+#pk-signal-study h2,#pk-signal-study h3 {font-family:Archivo,system-ui,sans-serif}
+#pk-signal-study h2 {max-width:19ch;font-size:clamp(30px,4.8vw,48px);font-weight:800;letter-spacing:-.04em}
+#pk-signal-study h3 {font-size:17px}
+#pk-signal-study .overview-grid {grid-template-columns:minmax(0,1fr) minmax(190px,.37fr);gap:24px;align-items:start;margin-top:20px}
+#pk-signal-study .overview-grid .panel {margin:0}
+#pk-signal-study .panel {border:1px solid #d7dff1;border-radius:8px;box-shadow:none}
+#pk-signal-study .overview-grid .panel:first-child {background:var(--sky);border:0;padding:clamp(13px,3vw,24px)}
+#pk-signal-study .overview-grid .panel:nth-child(2) {border:0;border-top:3px solid var(--sun);border-radius:0;padding:12px 0}
+#pk-signal-study .scope {display:block}
+#pk-signal-study .scope div {padding:9px 0;border-bottom:1px solid #d7dff1}
+#pk-signal-study .scope dd {font-family:Archivo,system-ui,sans-serif}
+#pk-signal-study .track {background:#dbe3ff;height:18px;border-radius:2px}
+#pk-signal-study .fill,#pk-signal-study .fill.blue {background:var(--sun)}
+#pk-signal-study .fill.peach {background:var(--coral)}
+#pk-signal-study .reference-fill {opacity:.62}
+#pk-signal-study .result-note {border-left:3px solid var(--coral);background:#fff1ed;margin-bottom:0}
+#pk-signal-study .overview-links {gap:16px}
+#pk-signal-study .overview-links .panel {border:0;border-top:1px solid #d7dff1;border-radius:0;padding:13px 0}
+#pk-signal-study .overview-links button,#pk-signal-study .next {color:#1936bc;background:#fff;border:1px solid #b8c7f3}
+#pk-signal-study .overview-links button:hover,#pk-signal-study .next:hover {background:var(--sky)}
+#pk-signal-study .report-table {margin-top:20px;border-top:1px solid #d7dff1;padding-top:12px}
+#pk-signal-study .report-table summary {font-weight:700;color:#1936bc;padding:6px 0}
+#pk-signal-study .report-table table {border:0;margin-top:8px}
+#pk-signal-study .report-table th {text-align:left}
+[data-testid="stMainBlockContainer"] {max-width:1200px;padding-top:3rem;}
+@media(max-width:680px) {
+ #pk-signal-study .overview-grid {grid-template-columns:1fr;gap:16px}
+ #pk-signal-study .overview-links {grid-template-columns:1fr}
+ #pk-signal-study nav button {flex:1 1 132px;justify-content:center;text-align:center}
+}
+</style>
+<div id="pk-signal-study" aria-label="Peekaboo six-page dashboard preview">
+ <header><span class="brand">Peekaboo<span>.</span></span><small>Traffic privacy research</small></header>
+ <div class="layout">
+  <nav aria-label="Dashboard pages">
+   <span class="nav-group">Results</span>
+   <button type="button" class="cursor-interaction" data-page="baseline" aria-current="page"><i data-lucide="chart-column" aria-hidden="true"></i>Baseline results</button>
+   <button type="button" class="cursor-interaction" data-page="defense"><i data-lucide="shield" aria-hidden="true"></i>Defense comparison</button>
+   <button type="button" class="cursor-interaction" data-page="fresh"><i data-lucide="activity" aria-hidden="true"></i>Fresh-session results</button>
+   <span class="nav-group">Explore the study</span>
+   <button type="button" class="cursor-interaction" data-page="audit"><i data-lucide="list-checks" aria-hidden="true"></i>Reliability audit</button>
+   <button type="button" class="cursor-interaction" data-page="replay"><i data-lucide="play" aria-hidden="true"></i>Trace replay</button>
+   <button type="button" class="cursor-interaction" data-page="method"><i data-lucide="book-open" aria-hidden="true"></i>How it works</button>
+  </nav>
+  <main>
+   <section data-view="baseline" aria-label="Baseline results">
+    <h2>How well does recognition hold up?</h2><p class="muted">The same classifier scored 93.45% on historical visits and 77.97% across three later sessions.</p>
+    <div class="overview-grid">
+     <div class="panel"><h3>Original classifier accuracy</h3>
+      <div class="bar"><span>Historical test<small>157 / 168</small></span><span class="track" aria-hidden="true"><span class="fill reference-fill" style="width:93.45%"></span></span><strong class="number">93.45%</strong></div>
+      <div class="bar"><span>Session 1<small>16 / 20</small></span><span class="track" aria-hidden="true"><span class="fill" style="width:80%"></span></span><strong class="number">80.00%</strong></div>
+      <div class="bar"><span>Session 2<small>18 / 20</small></span><span class="track" aria-hidden="true"><span class="fill" style="width:90%"></span></span><strong class="number">90.00%</strong></div>
+      <div class="bar"><span>Session 3<small>12 / 19</small></span><span class="track" aria-hidden="true"><span class="fill" style="width:63.16%"></span></span><strong class="number">63.16%</strong></div>
+      <div class="chart-scale" aria-hidden="true"><span>0%</span><span>50%</span><span>100%</span></div>
+      <p class="result-note"><strong>46 of 59 correct</strong> in the reserved sessions. One of 60 attempts was unscored.</p>
+     </div>
+     <div class="panel"><h3>Study scope</h3><dl class="scope">
+      <div><dt>Historical visits</dt><dd>803</dd></div>
+      <div><dt>Known websites</dt><dd>20</dd></div>
+      <div><dt>Historical macro F1</dt><dd>0.935</dd></div>
+     </dl><details><summary>Dataset split</summary><p class="muted">448 training, 187 validation, 168 historical test visits.</p></details></div>
+    </div>
+    <div class="overview-links">
+     <div class="panel"><h3>What changed with defenses?</h3><p class="muted">Preselected 20 ms jitter did not reduce recognition.</p><button type="button" class="next cursor-interaction" data-next="defense">Compare defenses</button></div>
+     <div class="panel"><h3>How were results checked?</h3><p class="muted">All nine sampled packet checks matched.</p><button type="button" class="next cursor-interaction" data-next="audit">Open reliability audit</button></div>
+    </div>
+    <details class="report-table"><summary>Historical results by website</summary><div class="table-wrap"><!-- BASELINE_TABLE --></div></details>
+   </section>
+   <section data-view="defense" aria-label="Defense comparison" hidden>
+    <h2>Defense comparison</h2><p class="muted">Final reserved evaluation · 31 settings · 59 scored visits</p>
+    <div class="panel"><label for="pk-defense-setting">Timing condition</label><select id="pk-defense-setting"><option value="jitter">20 ms jitter (preselected)</option><option value="batch">100 ms batching</option></select>
+     <div aria-live="polite"><div class="bar"><span>Undefended</span><span class="track"><span class="fill" style="width:77.97%"></span></span><strong class="number">77.97%</strong></div>
+     <div class="bar"><span>Original model</span><span class="track"><span class="fill blue" data-defense-bar="original" style="width:80.23%"></span></span><strong class="number" data-defense-value="original">80.23%</strong></div>
+     <div class="bar"><span>Retrained model</span><span class="track"><span class="fill peach" data-defense-bar="retrained" style="width:78.53%"></span></span><strong class="number" data-defense-value="retrained">78.53%</strong></div>
+     <p class="muted" data-defense-delay>Mean simulated packet delay: 13.89 ms</p>
+     <p class="result-note" data-defense-note>At 20 ms, jitter slightly increased recognition for both models.</p></div>
+    </div>
+    <details class="report-table"><summary>All reserved settings and accuracy scores</summary><div class="table-wrap"><!-- DEFENSE_TABLE --></div><p class="muted">Zero-delay controls and the undefended reference are included. Stochastic settings show averages over three seeds.</p></details>
+   </section>
+   <section data-view="fresh" aria-label="Fresh-session results" hidden>
+    <h2>Fresh-session results</h2><p class="muted">Original model performance on later visits</p>
+    <div class="panel table-wrap"><h3>Reserved sessions</h3><table><thead><tr><th>Session</th><th class="number">Attempted</th><th class="number">Correct / scored</th><th class="number">Unscored</th></tr></thead><tbody><tr><td>1</td><td class="number">20</td><td class="number">16 / 20</td><td class="number">0</td></tr><tr><td>2</td><td class="number">20</td><td class="number">18 / 20</td><td class="number">0</td></tr><tr><td>3</td><td class="number">20</td><td class="number">12 / 19</td><td class="number">1</td></tr><tr><th>All</th><td class="number">60</td><td class="number"><strong>46 / 59</strong></td><td class="number">1</td></tr></tbody></table><p class="muted" style="margin:12px 0 0">Session 3: EFF was unscored after the page-loading check.</p></div>
+    <div class="panel"><h3>Earlier development batches</h3><p>65 of 78 scored visits correct. Two of 80 attempts were unscored.</p></div>
+   </section>
+   <section data-view="audit" aria-label="Reliability audit" hidden>
+    <h2>Reliability audit</h2><p class="muted">Dataset and model checks</p>
+    <div class="panel"><table><thead><tr><th>Check</th><th class="number">Result</th></tr></thead><tbody><tr><td>Accepted visits audited</td><td class="number">803</td></tr><tr><td>Label provenance issues</td><td class="number">0</td></tr><tr><td>Sessions crossing splits</td><td class="number">0</td></tr><tr><td>Independent packet checks</td><td class="number">9 / 9 matched</td></tr><tr><td>Validation accuracy with shuffled labels</td><td class="number">1.60–5.88%</td></tr><tr><td>Validation accuracy with real labels</td><td class="number">91.98%</td></tr></tbody></table></div>
+   </section>
+   <section data-view="replay" aria-label="Trace replay" hidden>
+    <h2>Trace replay</h2><p class="muted">Saved predictions from one reserved Guardian visit, using seed 42.</p>
+    <div class="panel"><label for="pk-replay-setting">Saved condition</label><select id="pk-replay-setting"><option value="none">No timing changes</option><option value="jitter">20 ms jitter</option><option value="batch">100 ms batching</option></select>
+     <table aria-live="polite"><tbody><tr><th scope="row">Actual website</th><td>The Guardian</td></tr><tr><th scope="row">Original model prediction</th><td data-replay-original>NASA · mismatch</td></tr><tr><th scope="row">Retrained model prediction</th><td data-replay-retrained>NASA · mismatch</td></tr><tr><th scope="row">Mean simulated delay</th><td data-replay-delay>0 ms</td></tr></tbody></table></div>
+   </section>
+   <section data-view="method" aria-label="How it works" hidden>
+    <h2>How it works</h2><p class="muted">Website recognition from encrypted traffic metadata</p>
+    <div class="panel"><h3>Research pipeline</h3><div class="pipeline"><span>Controlled visit</span> → <span>Packet metadata</span> → <span>107 features</span> → <span>Random Forest</span> → <span>Timing simulation</span></div><p>Packet sizes, directions, and timing enter the model. Screenshot review checks whether the intended page loaded.</p></div>
+    <div class="panel"><h3>What the results cover</h3><p>20 known sites and three reserved sessions. Simulated packet delay does not measure actual page-load time.</p></div>
+   </section>
+  </main>
+ </div>
+</div>
+<script>
+(() => {
+ const root = document.getElementById('pk-signal-study');
+ const buttons = [...root.querySelectorAll('[data-page]')];
+ const views = [...root.querySelectorAll('[data-view]')];
+ function showPage(button) {
+   buttons.forEach(item => item === button ? item.setAttribute('aria-current', 'page') : item.removeAttribute('aria-current'));
+   views.forEach(view => { view.hidden = view.dataset.view !== button.dataset.page; });
+ }
+ buttons.forEach(button => button.addEventListener('click', () => showPage(button)));
+ root.querySelectorAll('[data-next]').forEach(link => link.addEventListener('click', () => {
+   const target = buttons.find(button => button.dataset.page === link.dataset.next);
+   showPage(target);
+   target.focus();
+ }));
+ const defense = {jitter: [80.23, 78.53, 13.89], batch: [55.37, 75.71, 36.29]};
+ root.querySelector('#pk-defense-setting').addEventListener('change', event => {
+   const [original, retrained, delay] = defense[event.target.value];
+   for (const [name, value] of Object.entries({original, retrained})) {
+     root.querySelector(`[data-defense-bar="${name}"]`).style.width = value + '%';
+     root.querySelector(`[data-defense-value="${name}"]`).textContent = value.toFixed(2) + '%';
+   }
+   root.querySelector('[data-defense-delay]').textContent = 'Mean simulated packet delay: ' + delay.toFixed(2) + ' ms';
+   root.querySelector('[data-defense-note]').textContent = event.target.value === 'jitter'
+     ? 'At 20 ms, jitter slightly increased recognition for both models.'
+     : 'At 100 ms, batching reduced recognition for the original model. Retraining recovered most of the drop.';
+ });
+ const replay = {none: ['NASA', 'NASA', '0 ms'], jitter: ['NASA', 'The Guardian', '14.01 ms'],
+                 batch: ['GitHub', 'The Guardian', '36.86 ms']};
+ root.querySelector('#pk-replay-setting').addEventListener('change', event => {
+   const [original, retrained, delay] = replay[event.target.value];
+   const withMatch = name => name + (name === 'The Guardian' ? ' · match' : ' · mismatch');
+   root.querySelector('[data-replay-original]').textContent = withMatch(original);
+   root.querySelector('[data-replay-retrained]').textContent = withMatch(retrained);
+   root.querySelector('[data-replay-delay]').textContent = delay;
+ });
+})();
+</script>
