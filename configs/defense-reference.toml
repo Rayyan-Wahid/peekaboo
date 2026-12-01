@@ -1,0 +1,18 @@
+# Milestone 1: reproduce the reference experiment's zero-delay and jitter numbers.
+# The historical test split was already inspected; it is evaluated here only to
+# check reproduction against reports/experiment-v1/results.json, never to choose settings.
+# Run: python -m peekaboo.defense_evaluation --config configs/defense-reference.toml --run-name reference-repro-v1
+
+[input]
+root = "."
+model = "models/experiment-v1/baseline.joblib"
+reference_results = "reports/experiment-v1/results.json"
+
+[evaluation]
+splits = ["validation", "test"]
+allow_historical_test = true
+output_root = "reports/partner-defense"
+
+[strategies.jitter]
+bounds_ms = [0, 5, 20, 50, 100]
+seeds = [42, 43, 44]
