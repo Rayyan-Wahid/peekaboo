@@ -8,7 +8,7 @@ This file has three sections that stay separate:
 
 1. Validation findings (development; design decisions are made here).
 2. Historical-test reproduction (already inspected; reproduction only).
-3. Results on newly reserved data (the final independent evaluation, once supplied).
+3. Results on newly reserved data (the final independent evaluation).
 
 ## Summary
 
@@ -23,7 +23,9 @@ This file has three sections that stay separate:
   largest adaptive drop is −2.67 pp (`jitter` 20 ms). The main reason is that the model's
   most important features are packet sizes and counts, which timing cannot change.
 - The reference jitter experiment **reproduces exactly**, with 0.0 pp difference across all
-  54 comparisons. See section 2 and [reference.md](reference.md).
+  54 comparisons.
+- **Reserved data (59 fresh visits) confirms this.** The preselected jitter 20 ms gives
+  +0.56 pp for the adaptive attacker, which is no protection. See section 3. See section 2 and [reference.md](reference.md).
 
 ## Inputs and runs
 
@@ -228,11 +230,50 @@ test split (168 visits) and compared it with `reports/experiment-v1/results.json
 These numbers reproduce an already-inspected split. They were not used to choose any
 setting.
 
-## 3. Newly reserved data
+## 3. Newly reserved data (final independent evaluation)
 
-*Pending.* Rayyan is coordinating the reserved batch. When it arrives, run the frozen
-configuration above unchanged and report the results here, separately from sections 1
-and 2.
+Rayyan collected three new sessions of one visit per site (seeds 2301–2303): 60 attempts,
+59 eligible. He scored them with the frozen code and configuration at commit `c2c8d2d`,
+with no retuning. The protocol is in `docs/reserved-defense-evaluation.md` and the results
+table in `src/peekaboo/defense-reserved.csv`, both on `main`.
+
+- Each adaptive model was fit on the defended **historical** training rows (448).
+- Every setting is scored on the same 59 eligible visits.
+- One visit is 1.69 pp. Jitter and batch use the mean of seeds 42–44.
+
+| Strategy | Bound | Fixed acc. | Δ pp | Adaptive acc. | Δ pp | Adaptive F1 | Mean delay | p95 delay |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| none | — | 77.97% | — | 77.97% | — | 0.7613 | 0 | 0 |
+| jitter | 5 ms | 80.79% | +2.82 | 79.66% | +1.69 | 0.7703 | 2.9 ms | 4.8 ms |
+| **jitter** | **20 ms** | 80.23% | +2.26 | **78.53%** | **+0.56** | 0.7640 | 13.9 ms | 19.2 ms |
+| jitter | 50 ms | 80.23% | +2.26 | 77.97% | +0.00 | 0.7494 | 38.1 ms | 48.3 ms |
+| jitter | 100 ms | 79.66% | +1.69 | 80.23% | +2.26 | 0.7747 | 80.5 ms | 97.1 ms |
+| slots | 5 ms | 83.05% | +5.08 | 77.97% | +0.00 | 0.7613 | 2.5 ms | 4.8 ms |
+| slots | 20 ms | 79.66% | +1.69 | 77.97% | +0.00 | 0.7613 | 10.0 ms | 19.0 ms |
+| slots | 50 ms | 77.97% | +0.00 | 77.97% | +0.00 | 0.7645 | 25.0 ms | 47.4 ms |
+| slots | 100 ms | 81.36% | +3.39 | 76.27% | −1.69 | 0.7435 | 49.7 ms | 94.9 ms |
+| batch | 5 ms | 74.01% | −3.96 | 79.10% | +1.13 | 0.7706 | 2.0 ms | 4.5 ms |
+| batch | 20 ms | 71.19% | −6.78 | 80.23% | +2.26 | 0.7824 | 7.6 ms | 17.1 ms |
+| batch | 50 ms | 65.54% | −12.43 | 79.10% | +1.13 | 0.7669 | 18.4 ms | 41.8 ms |
+| batch | 100 ms | **55.37%** | **−22.60** | 75.71% | −2.26 | 0.7279 | 36.3 ms | 82.4 ms |
+
+**Findings on reserved data:**
+
+1. **The preselected setting failed.** The adaptive change for jitter 20 ms was +0.56 pp
+   on reserved data, compared with −2.67 pp on validation. The validation result does not
+   replicate, so timing jitter gives no measurable protection against an adaptive attacker.
+2. **Batching again fools only the frozen model.** At 100 ms the frozen model drops by
+   22.6 pp, but the adaptive attacker recovers to within 2.3 pp of undefended. This matches
+   the validation pattern on fresh traffic.
+3. **No adaptive result is distinguishable from no defense.** Every adaptive result is
+   within ±2.3 pp (±1–2 visits) of undefended.
+4. **The fingerprint drifts over time.** The undefended baseline is lower on fresh
+   sessions: 77.97% versus 93.45% on the historical test. That is a baseline
+   generalization issue (Rayyan's area), but it bounds what any defense comparison here
+   can show.
+
+**Conclusion:** timing-only defenses are not effective against an adaptive website
+fingerprinting attacker in this setting. See [security-analysis.md](security-analysis.md).
 
 ## Experiment plan (recorded before the real runs)
 

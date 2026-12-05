@@ -10,6 +10,10 @@
   only **2.67 percentage points**.
 - One defense, burst batching, cut a non-adapting attacker to **70.23%**, but retraining
   restored **91.44%**.
+- On **59 newly reserved visits** from fresh sessions, the same pattern held. The frozen,
+  preselected defense (jitter 20 ms) gave no protection: the adaptive attacker scored
+  78.53% against 77.97% undefended. Batching at 100 ms fooled the frozen model (55.37%)
+  but not the retrained one (75.71%).
 
 The main lesson: a defense that leaves packet sizes and counts unchanged cannot hide sites
 whose fingerprints live in sizes and counts. All defense numbers are trace simulations, not
@@ -46,6 +50,11 @@ bbc↔guardian/cnn, rust/wikimedia↔debian.
 
 **This confirms the proposal's premise:** HTTPS protects confidentiality of content, not
 privacy of which site is being browsed.
+
+**The fingerprint weakens over time.** On 59 fresh visits collected later in new sessions
+(Rayyan's reserved set), the same frozen model scored **77.97%** (46/59), compared with
+93.45% on the historical test day. Pages and network conditions change, so an attacker
+would need to retrain periodically. Even so, 78% is still about 16 times random guessing.
 
 ## 3. Defenses evaluated
 
@@ -94,6 +103,30 @@ run folders.
 4. **Reproduction.** The starter's earlier numbers reproduced exactly (0.0 pp over 54
    comparisons). This confirms the pipeline is deterministic and the comparisons are fair.
 
+### Final evaluation on newly reserved data (59 visits)
+
+Rayyan collected three new sessions of one visit per site: 60 attempts, of which 59 were
+eligible. He then ran the frozen defense code and configuration (commit `c2c8d2d`) once,
+without retuning. Results are from `src/peekaboo/defense-reserved.csv` on `main`. One visit
+is 1.69 pp. Jitter and batch use the mean of three seeds.
+
+| Defense | Bound | Frozen attacker | Adaptive attacker | Mean delay |
+|---|---:|---:|---:|---:|
+| none | — | 77.97% | 77.97% | 0 |
+| **jitter (preselected)** | **20 ms** | 80.23% (+2.26 pp) | **78.53% (+0.56 pp)** | 13.9 ms |
+| jitter | 100 ms | 79.66% (+1.69) | 80.23% (+2.26) | 80.5 ms |
+| slots | 100 ms | 81.36% (+3.39) | 76.27% (−1.69) | 49.7 ms |
+| batch | 50 ms | 65.54% (−12.43) | 79.10% (+1.13) | 18.4 ms |
+| batch | 100 ms | **55.37% (−22.60)** | 75.71% (−2.26) | 36.3 ms |
+
+- **The preselected defense failed.** The small validation drop for jitter 20 ms
+  (−2.67 pp) did **not** carry over. On fresh data the adaptive attacker did slightly
+  *better* than with no defense.
+- **The batching pattern repeated on new data.** Batching again fooled only the frozen
+  model, by −22.6 pp at 100 ms, and retraining again recovered almost everything.
+- **Every adaptive result was within ±2.3 pp of undefended,** which is ±1–2 visits. That is
+  indistinguishable from no defense.
+
 ## 5. Why timing-only defenses fail here
 
 - **The fingerprint lives in sizes and counts.** The classifier's top features are packet
@@ -133,8 +166,9 @@ defenses such as WTF-PAD (Juarez et al., 2016) and FRONT/GLUE (Gong & Wang, 2020
   overall accuracy by 0.53 pp and site recall by 10–17 pp.
 - **Three seeds are not three datasets.** Seed ranges describe simulation variability on
   the same visits. No confidence interval is claimed.
-- **No final independent test yet.** The historical test day was already inspected. The
-  frozen configuration (primary setting jitter 20 ms) waits for newly reserved data.
+- **Small final test.** The independent reserved evaluation has 59 visits (about 3 per
+  site), so one visit is 1.69 pp. It can confirm that there is no large effect, but it
+  can't resolve differences of a few points.
 
 ## 8. Lessons learned
 
@@ -144,11 +178,15 @@ defenses such as WTF-PAD (Juarez et al., 2016) and FRONT/GLUE (Gong & Wang, 2020
 2. **Know what the classifier uses before designing a defense.** Inspecting feature
    importance and which features each defense can change explained the results before
    they arrived.
-3. **More delay is not more privacy.** The 50 ms and 100 ms settings were all dominated.
+3. **Small validation wins may not survive fresh data.** Jitter 20 ms was chosen by a
+   rule fixed in advance for its −2.67 pp validation drop. On reserved data the change was
+   +0.56 pp. Freezing the choice before seeing new data is what made this failure visible
+   instead of hidden.
+4. **More delay is not more privacy.** The 50 ms and 100 ms settings were all dominated.
    Cost should be justified by measured protection, not assumed.
-4. **Reproducibility checks pay off.** Matching the earlier experiment exactly showed that
+5. **Reproducibility checks pay off.** Matching the earlier experiment exactly showed that
    any differences in the new results come from the defenses, not from the pipeline.
-5. **Engineering discipline prevents self-deception.** Several safeguards keep the results
+6. **Engineering discipline prevents self-deception.** Several safeguards keep the results
    honest:
    - fixed date splits, and adaptive training on training rows only;
    - validation for decisions, with the inspected test set used only for reproduction;
@@ -165,8 +203,8 @@ defenses such as WTF-PAD (Juarez et al., 2016) and FRONT/GLUE (Gong & Wang, 2020
   cheaply, and padding removes the size signal the adaptive attacker falls back on.
 - **Measure live.** Repeat the best settings with Linux `tc netem` on a validated capture
   setup to measure real page-load cost and retransmissions.
-- **Evaluate fairly.** Run the frozen configuration once on Rayyan's newly reserved data,
-  and extend to open-world settings with unknown sites.
+- **Evaluate more broadly.** Collect a larger reserved set with more visits per site, and
+  extend to open-world settings with unknown sites.
 
 ## 10. Ethics
 
