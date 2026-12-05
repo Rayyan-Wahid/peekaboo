@@ -6,6 +6,9 @@ byte overhead is a property of the simulation, not a measured network cost.
 
 | Document | Contents |
 |---|---|
+| [running.md](running.md) | **How to run:** environment setup, tests, inputs, evaluation commands, outputs, troubleshooting |
+| [architecture.md](architecture.md) | **Architecture:** the end-to-end pipeline, the defense subsystem's components and data flow, design decisions, trust boundaries |
+| [security-analysis.md](security-analysis.md) | **Security analysis:** threat model, attack and defense results, performance, limitations, lessons, recommendations |
 | [reference.md](reference.md) | How the starter jitter works, its limits, and the reference reproduction procedure |
 | [strategies.md](strategies.md) | Specifications for `jitter`, `slots`, and `batch` (rules, bounds, ordering, edge cases, hypotheses) |
 | [results.md](results.md) | Experiment plan, validation findings, historical-test reproduction, reserved-data results |
