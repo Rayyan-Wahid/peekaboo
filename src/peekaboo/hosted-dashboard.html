@@ -92,11 +92,11 @@
 </style>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&family=DM+Sans:wght@400;500;600;700&display=swap');
-#pk-signal-study {--ink:#151b30;--paper:#fff;--sky:#eef2ff;--sun:#2447e5;--muted:#46536b;--coral:#b33d2d;background:#fff;color:var(--ink);font:15px/1.6 "DM Sans",system-ui,sans-serif;border:1px solid #d7dff1;border-radius:12px}
+#pk-signal-study {--ink:#151b30;--paper:#fff;--sky:#eef2ff;--sun:#2447e5;--muted:#46536b;--coral:#b33d2d;background:#fff;color:var(--ink);font:15px/1.6 "DM Sans",system-ui,sans-serif;border:0;border-radius:0;min-height:100vh}
 #pk-signal-study header {padding:12px clamp(14px,4vw,38px);border-color:#d7dff1}
 #pk-signal-study .brand {font:800 24px/1.2 Archivo,system-ui,sans-serif;letter-spacing:-1px}
 #pk-signal-study .brand span {color:var(--sun)}
-#pk-signal-study .layout {display:block;min-height:590px}
+#pk-signal-study .layout {display:block;min-height:calc(100vh - 104px)}
 #pk-signal-study nav {flex-direction:row;flex-wrap:wrap;gap:4px;padding:9px clamp(10px,3vw,32px);background:#fff;border-bottom:1px solid #d7dff1}
 #pk-signal-study nav button {flex:0 1 auto;color:var(--muted);font-size:13px;padding:6px 10px;border-radius:6px}
 #pk-signal-study nav button svg,#pk-signal-study .nav-group,#pk-signal-study .mascot {display:none}
@@ -127,7 +127,8 @@
 #pk-signal-study .report-table summary {font-weight:700;color:#1936bc;padding:6px 0}
 #pk-signal-study .report-table table {border:0;margin-top:8px}
 #pk-signal-study .report-table th {text-align:left}
-[data-testid="stMainBlockContainer"] {max-width:1200px;padding-top:3rem;}
+[data-testid="stMainBlockContainer"] {width:100%;max-width:none;padding:0!important;margin:0!important;}
+[data-testid="stHeader"],[data-testid="stToolbar"],#MainMenu {display:none!important;}
 @media(max-width:680px) {
  #pk-signal-study .overview-grid {grid-template-columns:1fr;gap:16px}
  #pk-signal-study .overview-links {grid-template-columns:1fr}
