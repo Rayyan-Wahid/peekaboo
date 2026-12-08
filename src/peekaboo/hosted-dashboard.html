@@ -105,6 +105,7 @@
 #pk-signal-study main {padding:clamp(14px,4vw,38px)}
 #pk-signal-study h2,#pk-signal-study h3 {font-family:Archivo,system-ui,sans-serif}
 #pk-signal-study h2 {max-width:19ch;font-size:clamp(30px,4.8vw,48px);font-weight:800;letter-spacing:-.04em}
+#pk-signal-study .baseline-title {max-width:none;font-size:clamp(15px,3.1vw,42px);white-space:nowrap}
 #pk-signal-study h3 {font-size:17px}
 #pk-signal-study .overview-grid {grid-template-columns:minmax(0,1fr) minmax(190px,.37fr);gap:24px;align-items:start;margin-top:20px}
 #pk-signal-study .overview-grid .panel {margin:0}
@@ -150,7 +151,7 @@
   </nav>
   <main>
    <section data-view="baseline" aria-label="Baseline results">
-    <h2>How well does recognition hold up?</h2><p class="muted">The same classifier scored 93.45% on historical visits and 77.97% across three later sessions.</p>
+    <h2 class="baseline-title">How well does recognition hold up?</h2><p class="muted">The same classifier scored 93.45% on historical visits and 77.97% across three later sessions.</p>
     <div class="overview-grid">
      <div class="panel"><h3>Original classifier accuracy</h3>
       <div class="bar"><span>Historical test<small>157 / 168</small></span><span class="track" aria-hidden="true"><span class="fill reference-fill" style="width:93.45%"></span></span><strong class="number">93.45%</strong></div>
